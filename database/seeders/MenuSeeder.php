@@ -1,0 +1,80 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Configuration\Menu;
+use App\Traits\HasMenuPermission;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
+
+class MenuSeeder extends Seeder
+{
+    use HasMenuPermission;
+
+    public function run(): void
+    {
+        Cache::forget('menus');
+
+        // Config
+        $mm = Menu::firstOrCreate(['url' => 'configuration'], [
+            'name' => 'Configuration',
+            'category' => 'MANAGEMENT',
+            'icon' => 'settings',
+        ]);
+        $this->attachMenuPermission($mm, ['read'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Menu',
+            'url' => $mm->url . '/menu',
+            'category' => $mm->category,
+            'icon' => 'layout-list', 
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete', 'sort'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Roles',
+            'url' => $mm->url . '/roles',
+            'category' => $mm->category,
+            'icon' => 'shield',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Permission',
+            'url' => $mm->url . '/permissions',
+            'category' => $mm->category,
+            'icon' => 'key',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Access Role',
+            'url' => $mm->url . '/access-role',
+            'category' => $mm->category,
+            'icon' => 'shield-check',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'update'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Access User',
+            'url' => $mm->url . '/access-user',
+            'category' => $mm->category,
+            'icon' => 'user-check',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'update'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Users',
+            'url' => $mm->url . '/users',
+            'category' => $mm->category,
+            'icon' => 'users',
+        ]);
+        $this->attachMenuPermission($sm, null, ['administrator']);
+
+        $mm = Menu::firstOrCreate(['url' => 'bookings'], [
+            'name' => 'Booking',
+            'category' => 'Settings',
+            'icon' => 'calendar-plus', 
+        ]);
+    }
+}

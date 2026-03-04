@@ -1,0 +1,2460 @@
+[
+  {
+    "id": "identitas_pasien",
+    "type": "heading",
+    "label": "Identitas Pasien",
+    "visible": true,
+    "order": "1",
+    "endpoint": "/patients/forms",
+    "children": [
+      {
+        "id": "patient_data",
+        "name": "patient_data",
+        "label": null,
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "name",
+            "name": "name",
+            "label": "Nama lengkap / inisial",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Masukkan nama lengkap atau inisial",
+            "validation": "required|string|max:255"
+          },
+          {
+            "id": "gender",
+            "name": "gender",
+            "label": "Jenis kelamin",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|in:L,P",
+            "options": [
+              {
+                "value": "L",
+                "text": "Laki-laki"
+              },
+              {
+                "value": "P",
+                "text": "Perempuan"
+              }
+            ]
+          },
+          {
+            "id": "birth_date",
+            "name": "birth_date",
+            "label": "Tanggal lahir",
+            "type": "date",
+            "is_required": true,
+            "placeholder": "yyyy/mm/dd",
+            "validation": "required|date"
+          },
+          {
+            "id": "age",
+            "name": "age",
+            "label": "Umur",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Contoh: 30 tahun 2 bulan",
+            "validation": "required|string|max:50"
+          },
+          {
+            "id": "address",
+            "name": "address",
+            "label": "Alamat",
+            "type": "textarea",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string"
+          },
+          {
+            "id": "phone_number",
+            "name": "phone_number",
+            "label": "Telepon / No. HP",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Contoh: 081234567890",
+            "validation": "required|string|max:20"
+          },
+          {
+            "id": "job",
+            "name": "job",
+            "label": "Pekerjaan",
+            "type": "text",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string|max:100"
+          },
+          {
+            "id": "religion",
+            "name": "religion",
+            "label": "Agama",
+            "type": "select",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "islam",
+                "text": "Islam"
+              },
+              {
+                "value": "kristen_protestan",
+                "text": "Kristen Protestan"
+              },
+              {
+                "value": "katolik",
+                "text": "Katolik"
+              },
+              {
+                "value": "hindu",
+                "text": "Hindu"
+              },
+              {
+                "value": "buddha",
+                "text": "Buddha"
+              },
+              {
+                "value": "khonghucu",
+                "text": "Khonghucu"
+              }
+            ]
+          },
+          {
+            "id": "last_education",
+            "name": "last_education",
+            "label": "Pendidikan terakhir",
+            "type": "select",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "tidak_sekolah",
+                "text": "Tidak Sekolah"
+              },
+              {
+                "value": "sd",
+                "text": "SD"
+              },
+              {
+                "value": "smp",
+                "text": "SMP"
+              },
+              {
+                "value": "sma",
+                "text": "SMA/SMK"
+              },
+              {
+                "value": "d3",
+                "text": "D3"
+              },
+              {
+                "value": "s1",
+                "text": "S1"
+              },
+              {
+                "value": "s2",
+                "text": "S2"
+              },
+              {
+                "value": "s3",
+                "text": "S3"
+              }
+            ]
+          },
+          {
+            "id": "no_rm",
+            "name": "no_rm",
+            "label": "No. RM (Rekam Medis)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string|max:50"
+          },
+          {
+            "id": "pembiayaan",
+            "name": "pembiayaan",
+            "label": "Pembiayaan",
+            "type": "select",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "mandiri",
+                "text": "Mandiri"
+              },
+              {
+                "value": "bpjs",
+                "text": "BPJS"
+              },
+              {
+                "value": "asuransi_lain",
+                "text": "Asuransi Lain"
+              }
+            ]
+          },
+          {
+            "id": "pembiayaan_lainnya",
+            "name": "pembiayaan_lainnya",
+            "label": "Sebutkan Asuransi Lain",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Isi hanya jika memilih Asuransi Lain",
+            "validation": "nullable|string|required_if:pembiayaan,asuransi_lain"
+          },
+          {
+            "id": "no_bpjs",
+            "name": "no_bpjs",
+            "label": "No. BPJS",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Isi hanya jika pembiayaan BPJS",
+            "validation": "nullable|string|required_if:pembiayaan,bpjs|max:50"
+          },
+          {
+            "id": "date_first_visit",
+            "name": "date_first_visit",
+            "label": "Tanggal kunjungan pertama (KDK K5)",
+            "type": "date",
+            "is_required": true,
+            "placeholder": "yyyy/mm/dd",
+            "validation": "required|date"
+          },
+          {
+            "id": "date_last_visit",
+            "name": "date_last_visit",
+            "label": "Tanggal kunjungan terakhir (KDK K5)",
+            "type": "date",
+            "is_required": true,
+            "placeholder": "yyyy/mm/dd",
+            "validation": "required|date"
+          },
+          {
+            "id": "joined_prolanis",
+            "name": "joined_prolanis",
+            "label": "Ikut Prolanis/PRB",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "prolanis",
+                "text": "Prolanis"
+              },
+              {
+                "value": "prb",
+                "text": "PRB"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak Ikut"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "is_baby",
+        "name": "is_baby",
+        "label": "Jika pasien adalah bayi/balita",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "parent_name",
+            "name": "parent_name",
+            "label": "Nama Ayah/Ibu",
+            "type": "text",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string|max:200"
+          },
+          {
+            "id": "parent_birthdate",
+            "name": "parent_birthdate",
+            "label": "Tanggal Lahir",
+            "type": "date",
+            "is_required": false,
+            "placeholder": "yyyy/mm/dd",
+            "validation": "nullable|date"
+          },
+          {
+            "id": "parent_age",
+            "name": "parent_age",
+            "label": "Umur",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Contoh: 30 tahun 2 bulan",
+            "validation": "nullable|string|max:50"
+          },
+          {
+            "id": "parrent_address",
+            "name": "parrent_address",
+            "label": "Alamat",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "parrent_phone_number",
+            "name": "parrent_phone_number",
+            "label": "Telepon / No. HP",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Contoh: 081234567890",
+            "validation": "nullable|string|max:20"
+          },
+          {
+            "id": "parrent_job",
+            "name": "parrent_job",
+            "label": "Pekerjaan",
+            "type": "text",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string|max:100"
+          },
+          {
+            "id": "parrent_religion",
+            "name": "parrent_religion",
+            "label": "Agama",
+            "type": "select",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string",
+            "options": [
+              {
+                "value": "islam",
+                "text": "Islam"
+              },
+              {
+                "value": "kristen_protestan",
+                "text": "Kristen Protestan"
+              },
+              {
+                "value": "katolik",
+                "text": "Katolik"
+              },
+              {
+                "value": "hindu",
+                "text": "Hindu"
+              },
+              {
+                "value": "buddha",
+                "text": "Buddha"
+              },
+              {
+                "value": "khonghucu",
+                "text": "Khonghucu"
+              }
+            ]
+          },
+          {
+            "id": "parrent_last_education",
+            "name": "parrent_last_education",
+            "label": "Pendidikan terakhir",
+            "type": "select",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string",
+            "options": [
+              {
+                "value": "tidak_sekolah",
+                "text": "Tidak Sekolah"
+              },
+              {
+                "value": "sd",
+                "text": "SD"
+              },
+              {
+                "value": "smp",
+                "text": "SMP"
+              },
+              {
+                "value": "sma",
+                "text": "SMA/SMK"
+              },
+              {
+                "value": "d3",
+                "text": "D3"
+              },
+              {
+                "value": "s1",
+                "text": "S1"
+              },
+              {
+                "value": "s2",
+                "text": "S2"
+              },
+              {
+                "value": "s3",
+                "text": "S3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "is_heteroanamnesis",
+        "name": "is_heteroanamnesis",
+        "label": "Jika data didapatkan dari orang lain (heteroanamnesis)",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "heteroanamnesis_name",
+            "name": "heteroanamnesis_name",
+            "label": "Nama Lengkap (Sumber Data)",
+            "type": "text",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string|max:255"
+          },
+          {
+            "id": "heteroanamnesis_birthdate",
+            "name": "heteroanamnesis_birthdate",
+            "label": "Tanggal Lahir",
+            "type": "date",
+            "is_required": false,
+            "placeholder": "yyyy/mm/dd",
+            "validation": "nullable|date"
+          },
+          {
+            "id": "heteroanamnesis_age",
+            "name": "heteroanamnesis_age",
+            "label": "Umur",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Contoh: 30 tahun 2 bulan",
+            "validation": "nullable|string|max:50"
+          },
+          {
+            "id": "heteroanamnesis_gender",
+            "name": "heteroanamnesis_gender",
+            "label": "Jenis kelamin",
+            "type": "radio",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|in:L,P",
+            "options": [
+              {
+                "value": "L",
+                "text": "Laki-laki"
+              },
+              {
+                "value": "P",
+                "text": "Perempuan"
+              }
+            ]
+          },
+          {
+            "id": "heteroanamnesis_address",
+            "name": "heteroanamnesis_address",
+            "label": "Alamat",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "heteroanamnesis_phone_number",
+            "name": "heteroanamnesis_phone_number",
+            "label": "Telepon / No. HP",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Contoh: 081234567890",
+            "validation": "nullable|string|max:20"
+          }
+        ]
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "id": "anamnesis_penyakit",
+    "type": "heading",
+    "label": "Disease",
+    "visible": true,
+    "order": "2",
+    "endpoint": "/patients/forms/sub-data",
+    "children": [
+      {
+        "id": "keluhan_utama",
+        "name": "keluhan_utama",
+        "label": "Keluhan Utama",
+        "type": "textarea",
+        "description": null,
+        "is_required": true,
+        "placeholder": null,
+        "validation": "required|string"
+      },
+      {
+        "id": "keluhan_tambahan",
+        "name": "keluhan_tambahan",
+        "label": "Keluhan Tambahan",
+        "type": "textarea",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "nullable|string"
+      },
+      {
+        "id": "rpo",
+        "name": "rpo",
+        "label": "Riwayat Penggunaan Obat (RPO)",
+        "type": "richtext",
+        "description": null,
+        "is_required": true,
+        "placeholder": "Catatan terperinci tentang semua obat (termasuk resep, obat bebas, dan suplemen) yang pernah dan sedang digunakan pasien. Data ini penting untuk pemantauan kesehatan pasien secara menyeluruh, yang mencakup informasi dari wawancara, resep sebelumnya, dan pencatatan penggunaan obat yang ada.",
+        "validation": "required|string"
+      },
+      {
+        "id": "rpd",
+        "name": "rpd",
+        "label": "Riwayat Penyakit Dahulu (RPD)",
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "(Uraikan penyakit yang ada pada klien, pengobatan, pembedahan, dan riwayat alergi. Uraikan pula pelayanan kesehatan yang telah diterima termasuk imunisasi dan skrining.",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "rpk",
+        "name": "rpk",
+        "label": "Riwayat Penyakit Keluarga",
+        "type": "heading",
+        "description": "Uraikan penyakit yang ada pada keluarga termasuk riwayat pengobatan. Diagram keluarga disusun dalam bentuk \"Genogram\" digambarkan secara terpisah.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "asma",
+            "name": "asma",
+            "label": "Riwayat Asma",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "hipertensi",
+            "name": "hipertensi",
+            "label": "Riwayat Hipertensi",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "disiplidemia",
+            "name": "disiplidemia",
+            "label": "Riwayat Disiplidemia",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "hiperurisemia",
+            "name": "hiperurisemia",
+            "label": "Riwayat Hiperurisemia",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "obesitas",
+            "name": "obesitas",
+            "label": "Riwayat Obesitas",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "stroke",
+            "name": "stroke",
+            "label": "Riwayat Penyakit Stroke",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "ginjal",
+            "name": "ginjal",
+            "label": "Riwayat Penyakit Ginjal",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "dispepsia",
+            "name": "dispepsia",
+            "label": "Riwayat Dispepsia",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "alergi",
+            "name": "alergi",
+            "label": "Riwayat Alergi Obat/Makanan",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "keganasan",
+            "name": "keganasan",
+            "label": "Riwayat Keganasan",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "trauma",
+            "name": "trauma",
+            "label": "Riwayat Trauma",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          },
+          {
+            "id": "pembedahan",
+            "name": "pembedahan",
+            "label": "Riwayat Pembedahan",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|string"
+          }
+        ]
+      },
+      {
+        "id": "rpls",
+        "name": "rpls",
+        "label": "Riwayat Personal dan Lingkungan Sosial (RPLS)",
+        "type": "heading",
+        "description": "Uraikan pula faktor risiko yang ada pada klien dan keluarganya dengan menggali berbagai permasalah dalam aspek-aspek pendidikan, pekerjaan, keluarga asal dan rumah tangga sekarang, serta minat dan gaya hidup.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "educations",
+            "name": "educations",
+            "label": "Riwayat Pendidikan",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi riwayat pendidikan pasien",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "jobs",
+            "name": "jobs",
+            "label": "Riwayat Pekerjaan",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi riwayat pekerjaan pasien",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "family_history",
+            "name": "family_history",
+            "label": "Riwayat Perkawinan dan Interaksi Keluarga",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi riwayat perkawinan dan interaksi keluarga pasien",
+            "validation": "nullable|string"
+          }
+        ]
+      },
+      {
+        "id": "lifestyle",
+        "name": "lifestyle",
+        "label": "Gaya Pola Hidup (Sub. RPLS)",
+        "type": "heading",
+        "description": "Jelaskan bagaimana gaya atau pola hidup pasien sebelum sakit dan sesudah sakit, berikan penjelasan tentang perkembangannya.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "pola_makan",
+            "name": "pola_makan",
+            "label": "Pola Makan",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Sebelum sakit: ..., Sesudah sakit: ..., Apakah ada perkembangan?",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "aktifitas_fisik",
+            "name": "aktifitas_fisik",
+            "label": "Pola Aktifitas Fisik",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Sebelum sakit: ..., Sesudah sakit: ..., Apakah sudah sesuai rekomendasi?",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "pola_istirahat",
+            "name": "pola_istirahat",
+            "label": "Pola Istirahat",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Sebelum sakit: ..., Sesudah sakit: ...",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "stress_management",
+            "name": "stress_management",
+            "label": "Pola Manajemen Stres",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Sebelum sakit: ..., Sesudah sakit: ...",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "bad_habits",
+            "name": "bad_habits",
+            "label": "Kebiasaan Buruk",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Sebelum sakit: ..., Sesudah sakit: ...",
+            "validation": "nullable|string"
+          }
+        ]
+      },
+      {
+        "id": "review_system",
+        "name": "review_system",
+        "label": "Review Sistem (Sub. RPLS)",
+        "type": "heading",
+        "description": "Anamnesis berdasarkan tinjauan pada semua sistem tubuh untuk mengantisipasi hal-hal yang terlewatkan sebelumnya.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "saraf_pusat",
+            "name": "saraf_pusat",
+            "label": "Sistem Saraf Pusat",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi sistem saraf pusat",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "saraf_perifer",
+            "name": "saraf_perifer",
+            "label": "Sistem Saraf Perifer",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi sistem saraf perifer",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "saraf_kardiovaskular",
+            "name": "saraf_kardiovaskular",
+            "label": "Sistem Saraf Kardiovaskular",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi sistem saraf kardiovaskular",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "saraf_respirasi",
+            "name": "saraf_respirasi",
+            "label": "Sistem Saraf Respirasi",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi sistem saraf respirasi",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "saraf_gastrointestinal",
+            "name": "saraf_gastrointestinal",
+            "label": "Sistem Saraf Gastrointestinal",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi sistem saraf Gastrointestinal",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "saraf_urinari",
+            "name": "saraf_urinari",
+            "label": "Sistem Saraf Urinari",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi sistem saraf Gastrointestinal",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "saraf_muskuloskeletal",
+            "name": "saraf_muskuloskeletal",
+            "label": "Sistem Saraf Muskuloskeletal",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Isi sistem saraf Muskuloskeletal",
+            "validation": "nullable|string"
+          }
+        ]
+      },
+      {
+        "id": "illness",
+        "name": "illness",
+        "label": "Pengalaman Sakit Pasien",
+        "type": "heading",
+        "description": "Uraikan pengalaman sakit pasien yang meliputi: pikiran, perasaan, efek pada fungsi dan harapan.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null
+      },
+      {
+        "id": "health_literacy",
+        "name": "health_literacy",
+        "label": "Pikiran (Health Literacy)",
+        "type": "textarea",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "nullable|string"
+      },
+      {
+        "id": "feel_a",
+        "name": "feel_a",
+        "label": "Reaksi emosi terhadap penyakit (Perasaan)",
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "Reaksi emosi pasien terhadap penyakitnya (plus skala SUDS* 0-10 dulu & sekarang)",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "feel_b",
+        "name": "feel_b",
+        "label": "Penerimaan terhadap penyakit (Perasaan)",
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "Klubler Ross Model: plus skala SUDS* 0-10 dulu & sekarang",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "feel_c",
+        "name": "feel_c",
+        "label": "Tingkat kekhawatiran (Perasaan)",
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "Tingkat kekhawatiran terhadap penyakit (plus skala SUDS* 0-10 dulu & sekarang)",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "impact",
+        "name": "impact",
+        "label": "Efek pada fungsi (Impact)",
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "bioprychosocial impact of illness & quality of life: plus skala SUDS* 0-10 dulu & sekarang",
+        "validation": "nullable|string"
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Illness",
+    "visible": true,
+    "order": "3",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "f8ff6c51-8f34-4239-bc3a-45495331de5a",
+    "children": [
+      {
+        "id": "hope",
+        "name": "hope",
+        "label": "Anamnesis Pengalaman Sakit (Illness)",
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "Uraikan deskripsi naratif mengenai pengalaman pasien merasakan gejala-gejala umum penyakit yang dialami.",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "conclusion",
+        "name": "conclusion",
+        "label": "Kesimpulan",
+        "type": "heading",
+        "description": "Assessment terhadap anamnesis illness & rangkuman mispersepsi pasien.\r\n\r\nNOTE: *SUDS = Subjective Unit Distress Scale",
+        "is_required": "0",
+        "placeholder": "Assessment terhadap anamnesis illness & rangkuman mispersepsi pasien.",
+        "validation": null,
+        "items": [
+          {
+            "id": "poin_a",
+            "name": "poin_a",
+            "label": "Pengetahuan Pasien.",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Pengetahuan Pasien terhadap penyakitnya",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "poin_b",
+            "name": "poin_b",
+            "label": "Tingkat Kesedihan",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Tingkat Kesedihan pasien terhadap pasiennya.",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "poin_c",
+            "name": "poin_c",
+            "label": "Dampak Negatif",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Dampak negatif pada kualitas hidup pasien menurut pasien.",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "poin_d",
+            "name": "poin_d",
+            "label": "Harapan Pasien",
+            "type": "textarea",
+            "is_required": false,
+            "placeholder": "Pada harapan pasien terhadap pengaturan gaya hidup dan monitoring yang ketat terhadap penyakitnya.",
+            "validation": "nullable|string"
+          }
+        ]
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Pemeriksaan Fisik",
+    "visible": true,
+    "order": "4",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "b66219c7-52b2-46b3-ab83-17a03409fdcb",
+    "children": [
+      {
+        "id": "general_condition",
+        "name": "general_condition",
+        "label": null,
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "general_condition",
+            "name": "general_condition",
+            "label": "Keadaan Umum",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Masukan keadaan umum pasien",
+            "validation": "required|string"
+          },
+          {
+            "id": "awareness",
+            "name": "awareness",
+            "label": "Kesadaran",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. Compos Mentis  (GCS ...E ... V ... M.. )",
+            "validation": "required|string"
+          }
+        ]
+      },
+      {
+        "id": "vital_signs",
+        "name": "vital_signs",
+        "label": "Tanda Vital",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "blood_pressure",
+            "name": "blood_pressure",
+            "label": "Tekanan Darah (mmHg)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 37/88 mmHg",
+            "validation": "required|string"
+          },
+          {
+            "id": "pulse",
+            "name": "pulse",
+            "label": "Nadi (x/menit)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 102",
+            "validation": "required|string"
+          },
+          {
+            "id": "respiration",
+            "name": "respiration",
+            "label": "Respirasi (x/menit)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 19",
+            "validation": "required|string"
+          },
+          {
+            "id": "temperature",
+            "name": "temperature",
+            "label": "Suhu (Celcius)",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Cth. 36,7",
+            "validation": "string"
+          }
+        ]
+      },
+      {
+        "id": "antropometri",
+        "name": "antropometri",
+        "label": "Antropometri",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "height",
+            "name": "height",
+            "label": "Tinggi Badan (cm)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 160",
+            "validation": "required|string"
+          },
+          {
+            "id": "weight",
+            "name": "weight",
+            "label": "Berat Badan (kg)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 60",
+            "validation": "required|string"
+          },
+          {
+            "id": "waist_size",
+            "name": "waist_size",
+            "label": "Lingkar Pinggang (cm)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 40",
+            "validation": "required|string"
+          },
+          {
+            "id": "pelvis_size",
+            "name": "pelvis_size",
+            "label": "Lingkar Panggul (cm)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 40",
+            "validation": "required|string"
+          },
+          {
+            "id": "upper_arm",
+            "name": "upper_arm",
+            "label": "Lingkar Lengan Atas (cm)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 20",
+            "validation": "required|string"
+          },
+          {
+            "id": "imt",
+            "name": "imt",
+            "label": "Indeks Massa Tubuh (IMT) satuan kg/m**2",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 25,39",
+            "validation": "required|string"
+          },
+          {
+            "id": "status_gizi",
+            "name": "status_gizi",
+            "label": "Status Gizi (WHO Asia Pasifik)",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Cth. Obesitas I",
+            "validation": "string"
+          }
+        ]
+      },
+      {
+        "id": "pemeriksaan_umum",
+        "name": "pemeriksaan_umum",
+        "label": "Pemeriksaan Umum",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "skin",
+            "name": "skin",
+            "label": "Kulit",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. warna sawo matang, luka (-), sianosis (-)",
+            "validation": "required|string"
+          },
+          {
+            "id": "limfe",
+            "name": "limfe",
+            "label": "Kelenjar Limfe",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. limfadenopati (-)",
+            "validation": "required|string"
+          },
+          {
+            "id": "muscle",
+            "name": "muscle",
+            "label": "Otot",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. atrofi (-), nyeri (-)",
+            "validation": "required|string"
+          },
+          {
+            "id": "bone",
+            "name": "bone",
+            "label": "Tulang",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. deformitas (-)",
+            "validation": "required|string"
+          },
+          {
+            "id": "joints",
+            "name": "joints",
+            "label": "Sendi",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. ROM bebas",
+            "validation": "required|string"
+          }
+        ]
+      },
+      {
+        "id": "pemeriksaan_khusus",
+        "name": "pemeriksaan_khusus",
+        "label": "Pemeriksaan Khusus",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "head",
+            "name": "head",
+            "label": "Kepala (merata)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. mesosefal, rambut hitam, dst..",
+            "validation": "required|string"
+          },
+          {
+            "id": "eyes",
+            "name": "eyes",
+            "label": "Mata",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. CA (-/-) SI (-/-), arcus senilis (+/+),  dst....",
+            "validation": "required|string"
+          },
+          {
+            "id": "nose",
+            "name": "nose",
+            "label": "Hidung",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. deviasi septum nasi (-), dst...",
+            "validation": "required|string"
+          },
+          {
+            "id": "ear",
+            "name": "ear",
+            "label": "Telinga",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. discharge (-), dst...",
+            "validation": "required|string"
+          },
+          {
+            "id": "mouth",
+            "name": "mouth",
+            "label": "Mulut dan Gigi",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. bibir sinanosis (-), gusi bengkak (-), dst..",
+            "validation": "required|string"
+          },
+          {
+            "id": "throat",
+            "name": "throat",
+            "label": "Tenggorokan",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. T1/T1, hiperemis (-/-), dst..",
+            "validation": "required|string"
+          },
+          {
+            "id": "neck",
+            "name": "neck",
+            "label": "Leher",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth.  pembesaran KGB (-), peningkatan JVP (-), pembesaran tiroid  (-)",
+            "validation": "required|string"
+          }
+        ]
+      },
+      {
+        "id": "thorax",
+        "name": "thorax",
+        "label": null,
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "thorax": "Paru",
+            "inpeksi": "Gerakan dinding data, retraksi dinding dada",
+            "palpasi": "Nyeri Tekan",
+            "perkusi": "Sonor / Hipersonor",
+            "auskultasi": "SDV, Rhonki, Wheezing"
+          },
+          {
+            "thorax": "Jantung",
+            "inpeksi": "Iktus kordis",
+            "palpasi": "Iktus kordis tidak teraba",
+            "perkusi": "-",
+            "auskultasi": "S1 S2"
+          },
+          {
+            "thorax": "Abdomen",
+            "inpeksi": "Distensi",
+            "palpasi": "Supel, massa, nyeri tekan",
+            "perkusi": null,
+            "auskultasi": "Bising usus"
+          }
+        ]
+      },
+      {
+        "id": "sub_anogenital",
+        "name": "sub_anogenital",
+        "label": null,
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "anogenital",
+            "name": "anogenital",
+            "label": "Anogenital",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Isi Anogenital",
+            "validation": "required|string|min:1|max:200"
+          },
+          {
+            "id": "ekstremitas",
+            "name": "ekstremitas",
+            "label": "Ekstremitas",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "akral",
+                "text": "Akral"
+              },
+              {
+                "value": "hangat",
+                "text": "Hangat"
+              },
+              {
+                "value": "dingin",
+                "text": "Dingin"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "neurologis",
+        "name": "neurologis",
+        "label": null,
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "name": "Gerakan",
+            "kanan_atas": null,
+            "kiri_atas": null,
+            "kanan_bawah": null,
+            "kiri_bawah": null
+          },
+          {
+            "name": "Tonus",
+            "kanan_atas": null,
+            "kiri_atas": null,
+            "kanan_bawah": null,
+            "kiri_bawah": null
+          },
+          {
+            "name": "Trofi",
+            "kanan_atas": null,
+            "kiri_atas": null,
+            "kanan_bawah": null,
+            "kiri_bawah": null
+          },
+          {
+            "name": "Refleks Fisiologis",
+            "kanan_atas": null,
+            "kiri_atas": null,
+            "kanan_bawah": null,
+            "kiri_bawah": null
+          },
+          {
+            "name": "Refleks Patologis",
+            "kanan_atas": null,
+            "kiri_atas": null,
+            "kanan_bawah": null,
+            "kiri_bawah": null
+          },
+          {
+            "name": "Sensibilitas",
+            "kanan_atas": null,
+            "kiri_atas": null,
+            "kanan_bawah": null,
+            "kiri_bawah": null
+          },
+          {
+            "name": "Meningeal Signs",
+            "kanan_atas": null,
+            "kiri_atas": null,
+            "kanan_bawah": null,
+            "kiri_bawah": null
+          }
+        ]
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Patogenesis/Patofisiologi",
+    "visible": true,
+    "order": "6",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "63a8bb3e-4d09-4439-8252-d44d14e484f9",
+    "children": [
+      {
+        "id": "patogenesis",
+        "name": "patogenesis",
+        "label": "Patogenesis / Patofisiologi",
+        "type": "heading",
+        "description": "Berikan uraian Patogenesis / Patofisiologi (mekanisme) dari penyakit utama yang terjadi.",
+        "is_required": "1",
+        "placeholder": "Berikan uraian Patogenesis / Patofisiologi (mekanisme) dari penyakit utama yang terjadi.",
+        "validation": "required|string"
+      },
+      {
+        "id": "patogenesis_input",
+        "name": "patogenesis_input",
+        "label": null,
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": null,
+        "validation": "required|string"
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Diagnosis Klinis",
+    "visible": true,
+    "order": "7",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "434bc91c-d0f8-489d-9c27-f7b81168baff",
+    "children": [
+      {
+        "id": "diagnosis",
+        "name": "diagnosis",
+        "label": "Diagnosis Klinis",
+        "type": "heading",
+        "description": "Diagnosis kerja dan untuk tiap diagnosis klinis (Different Diagnosis)",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null
+      },
+      {
+        "id": "diagnosis_klinis",
+        "name": "diagnosis_klinis",
+        "label": null,
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "nullable|string"
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Keluarga Inti (Asal)",
+    "visible": true,
+    "order": "8",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "d96f4972-81d9-43ae-8cfe-e2c218062c9e",
+    "children": [
+      {
+        "id": "keluarga_asal",
+        "name": "keluarga_asal",
+        "label": "Data anggota keluarga inti (Keluarga Asal)",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "name",
+            "name": "name",
+            "label": "Nama",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Masukan nama lengkap",
+            "validation": "required|string|min:1|max:100"
+          },
+          {
+            "id": "gender",
+            "name": "gender",
+            "label": "Gender",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string|min:1|max:2",
+            "options": [
+              {
+                "value": "L",
+                "text": "Laki-laki"
+              },
+              {
+                "value": "P",
+                "text": "Perempuan"
+              }
+            ]
+          },
+          {
+            "id": "age",
+            "name": "age",
+            "label": "Umur (tahun)",
+            "type": "number",
+            "is_required": true,
+            "placeholder": "Cth. 49",
+            "validation": "required|numeric|min:0|max:12"
+          },
+          {
+            "id": "job",
+            "name": "job",
+            "label": "Pekerjaan",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. Karyawan / Tidak Bekerja",
+            "validation": "required|string"
+          },
+          {
+            "id": "phone_number",
+            "name": "phone_number",
+            "label": "No. HP",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Cth. 081234567897",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "status",
+            "name": "status",
+            "label": "Status Kesehatan",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Status Kesehatan",
+            "validation": "required|string"
+          }
+        ]
+      }
+    ],
+    "is_multiple": true
+  },
+  {
+    "type": "heading",
+    "label": "Keluarga Inti (Sekarang)",
+    "visible": true,
+    "order": "9",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "db8fc984-6000-4bf5-b905-0932a18bdfd5",
+    "children": [
+      {
+        "id": "keluarga_inti",
+        "name": "keluarga_inti",
+        "label": "Data anggota keluarga inti (Sekarang) yang serumah termasuk pasien.",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "name",
+            "name": "name",
+            "label": "Nama",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Masukan nama lengkap",
+            "validation": "required|string|min:1|max:100"
+          },
+          {
+            "id": "gender",
+            "name": "gender",
+            "label": "Gender",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string|min:1|max:2",
+            "options": [
+              {
+                "value": "L",
+                "text": "Laki-laki"
+              },
+              {
+                "value": "P",
+                "text": "Perempuan"
+              }
+            ]
+          },
+          {
+            "id": "age",
+            "name": "age",
+            "label": "Umur (tahun)",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. 49",
+            "validation": "required|numeric|min:0|max:200"
+          },
+          {
+            "id": "job",
+            "name": "job",
+            "label": "Pekerjaan",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Cth. Karyawan / Tidak Bekerja",
+            "validation": "required|string"
+          },
+          {
+            "id": "phone_number",
+            "name": "phone_number",
+            "label": "No. HP",
+            "type": "text",
+            "is_required": false,
+            "placeholder": "Cth. 081234567897",
+            "validation": "nullable|string"
+          },
+          {
+            "id": "status",
+            "name": "status",
+            "label": "Status Kesehatan",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Status Kesehatan",
+            "validation": "required|string"
+          }
+        ]
+      }
+    ],
+    "is_multiple": true
+  },
+  {
+    "type": "heading",
+    "label": "Penilaian Keluarga",
+    "visible": true,
+    "order": "10",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "be06c903-c189-40db-891a-b8a47643be7c",
+    "children": [
+      {
+        "id": "family_genogram",
+        "name": "family_genogram",
+        "label": "Genogram Keluarga (Family Genogram)",
+        "type": "richtext",
+        "description": "Buatlah genogram keluarga sesuai kaidah umum pembuatan genogram dan dilengkapi dengan keterangan / legenda di bawahnya",
+        "is_required": "0",
+        "placeholder": "Buatlah genogram keluarga sesuai kaidah umum pembuatan genogram dan dilengkapi  dengan keterangan/ legenda di bawahnya",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "family_structure",
+        "name": "family_structure",
+        "label": "Bentuk Keluarga (Family Structure)",
+        "type": "textarea",
+        "description": "Blended family (Keluarga Campuran) (Goldenberg, 1980)",
+        "is_required": "0",
+        "placeholder": "Blended family (Keluarga Campuran) (Goldenberg, 1980)",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "family_lifecycle",
+        "name": "family_lifecycle",
+        "label": "Tahapan Siklus Kehidupan Keluarga (Family Life Cycle)",
+        "type": "textarea",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "Family with Adolecent (Carter McGoldrick, 1989) Launching family.",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "family_map",
+        "name": "family_map",
+        "label": "Peta Keluarga (Family Map)",
+        "type": "richtext",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "Buatlah peta keluarga yang menggambarkan psikodinamika keluarga sesuai kaidah umum pembuatan peta keluarga dilengkapi dengan keterangan / legenda di bawahnya.",
+        "validation": "nullable|string"
+      },
+      {
+        "id": "family_apgar",
+        "name": "family_apgar",
+        "label": "APGAR Keluarga",
+        "type": "heading",
+        "description": "Adaptability-Partnership-Growth-Affection-Resolve]\r\nIstilah instrumen APGAR berikut sebagai skrining awal untuk melihat adanya disfungsi keluarga.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null
+      },
+      {
+        "id": "apgar_table",
+        "name": "apgar_table",
+        "label": null,
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "apgar_keluarga": "1. Saya merasa puas karena saya dapat meminta pertolongan kepada keluarga saya ketika saya menghadapi permasalahan.",
+            "hampir_selalu_(2)": null,
+            "kadang_(1)": null,
+            "hampir_tidak_pernah_(0)": null
+          },
+          {
+            "apgar_keluarga": "2. Saya merasa puas dengan cara keluarga saya membahas berbagai hal dengan saya dan berbagi masalah dengan saya.",
+            "hampir_selalu_(2)": null,
+            "kadang_(1)": null,
+            "hampir_tidak_pernah_(0)": null
+          },
+          {
+            "apgar_keluarga": "3. Saya merasa puas karena keluarga saya menerima dan mendukung keinginan-keinginan saya untuk memulai kegiatan atau tujuan baru dalam hidup saya.",
+            "hampir_selalu_(2)": null,
+            "kadang_(1)": null,
+            "hampir_tidak_pernah_(0)": null
+          },
+          {
+            "apgar_keluarga": "4. Saya merasa puas dengan cara keluarga saya mengungkapkan kasih sayang dan menanggapi perasaan-perasaan saya, seperti kemarahan, kesedihan dan cinta.",
+            "hampir_selalu_(2)": null,
+            "kadang_(1)": null,
+            "hampir_tidak_pernah_(0)": null
+          },
+          {
+            "apgar_keluarga": "5. Saya merasa puas dengan cara keluarga saya dan saya berbagi waktu bersama.",
+            "hampir_selalu_(2)": null,
+            "kadang_(1)": null,
+            "hampir_tidak_pernah_(0)": null
+          }
+        ]
+      },
+      {
+        "id": "skor_total",
+        "name": "skor_total",
+        "label": "Skor Total (APGAR)",
+        "type": "text",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "Kesimpulan (9)",
+        "validation": "required|string"
+      },
+      {
+        "id": "keterangan",
+        "name": "keterangan",
+        "label": "Keterangan",
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "skala_pengukuran": "Hampir selalu = 2",
+            "skor": "8-10 = Sangat fungsional",
+            "contoh": "Jumlah = 7 Poin"
+          },
+          {
+            "skala_pengukuran": "Kadang = 1",
+            "skor": "4-7 = Disfungsional sedang",
+            "contoh": "Keluarga disfunsional sedang"
+          },
+          {
+            "skala_pengukuran": "Hampir tidak pernah = 0",
+            "skor": "0-3 = Disfungsional berat",
+            "contoh": "-"
+          }
+        ]
+      },
+      {
+        "id": "family_screem",
+        "name": "family_screem",
+        "label": "SCREEM Keluarga (Family SCREEM)",
+        "type": "heading",
+        "description": "Berbagai sumber daya yang ada di keluarga [Social-Cultural-Religious-Educational-Economic-Medical.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null
+      },
+      {
+        "id": "screem_table",
+        "name": "screem_table",
+        "label": "SCREEM Table",
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "aspek_screem": "Social",
+            "sumber daya": "1. Hubungan pasien dengan istri dan anaknya; 2. Hubungan dengan saudara pasien; 3. Hubungan pasien dengan rekan kerjanya yaitu K2; 4. Hubungan pasien dengan tetangga;",
+            "patologis": null
+          },
+          {
+            "aspek_screem": "Cultural",
+            "sumber daya": null,
+            "patologis": null
+          },
+          {
+            "aspek_screem": "Religious",
+            "sumber daya": null,
+            "patologis": null
+          },
+          {
+            "aspek_screem": "Educational",
+            "sumber daya": null,
+            "patologis": null
+          },
+          {
+            "aspek_screem": "Economic",
+            "sumber daya": null,
+            "patologis": null
+          },
+          {
+            "aspek_screem": "Medical",
+            "sumber daya": null,
+            "patologis": null
+          }
+        ]
+      },
+      {
+        "id": "family_lifeline",
+        "name": "family_lifeline",
+        "label": "Perjalanan Hidup Keluarga (Family Life Line)",
+        "type": "heading",
+        "description": "Uraikan tentang kejadian penting atau krisis dalam kehidupan keluarga pasien yang mungkin mempengaruhi status kesehatan atau keparahan sakit pasien (misal: perceraian, kecelakaan lalu lintas, penyakit / kematian anggota keluarga, PHK, pindah rumah / pekerjaan, bencana alam, dan lainnya.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null
+      },
+      {
+        "id": "family_lifeline_table",
+        "name": "family_lifeline_table",
+        "label": null,
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "tahun": null,
+            "usia": null,
+            "life_events/crisis": null,
+            "severity_of_illness": "Stressor psikologis"
+          },
+          {
+            "tahun": null,
+            "usia": null,
+            "life_events/crisis": null,
+            "severity_of_illness": null
+          },
+          {
+            "tahun": null,
+            "usia": null,
+            "life_events/crisis": null,
+            "severity_of_illness": null
+          },
+          {
+            "tahun": null,
+            "usia": null,
+            "life_events/crisis": null,
+            "severity_of_illness": null
+          }
+        ]
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Lingkungan",
+    "visible": true,
+    "order": "11",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "04a22f9d-eda7-4661-8d9a-ff511ef71fa3",
+    "children": [
+      {
+        "id": "kondisi_rumah",
+        "name": "kondisi_rumah",
+        "label": "Kondisi Rumah",
+        "type": "heading",
+        "description": "Jelaskan tentang kepemilikan rumah, situasi lokasi rumah, ukuran rumah, jenis dinding, lantai dan atap, kepadatan, kebersihan, pencahayaan, ventilasi, sumber dan penampungan air, serta sanitasi.",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "lokasi",
+            "name": "lokasi",
+            "label": "Lokasi",
+            "type": "textarea",
+            "is_required": true,
+            "placeholder": "Jelaskan kesan lokasi",
+            "validation": "required|string"
+          },
+          {
+            "id": "kondisi",
+            "name": "kondisi",
+            "label": "Kondisi Rumah",
+            "type": "textarea",
+            "is_required": true,
+            "placeholder": "Jelaskan kesan kondisi rumah pasien",
+            "validation": "required|string"
+          },
+          {
+            "id": "sanitasi",
+            "name": "sanitasi",
+            "label": "Sanitasi",
+            "type": "textarea",
+            "is_required": true,
+            "placeholder": "Jelaskan kesan sanitasi",
+            "validation": "required|string"
+          }
+        ]
+      },
+      {
+        "id": "lingkungan_sekitar",
+        "name": "lingkungan_sekitar",
+        "label": "Lingkungan Sekitar Rumah",
+        "type": "textarea",
+        "description": "Jelaskan tentang sumber dan penampungan air, pengaturan limbah, pembuangan sampah, situasi halaman, selokan, serta gambaran kedekatan dengan rumah tangga sekitar.",
+        "is_required": "1",
+        "placeholder": "Jelaskan tentang sumber dan penampungan air, pengaturan limbah, pembuangan sampah, situasi halaman, selokan, serta gambaran kedekatan dengan rumah tangga sekitar.",
+        "validation": "required|string"
+      },
+      {
+        "id": "denah_rumah",
+        "name": "denah_rumah",
+        "label": "Denah Rumah",
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "gambarkan denah rumah / pembagian ruangan dalam rumah, dilengkapi dengan keterangan / legenda.",
+        "validation": "required|string"
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "PHBS",
+    "visible": true,
+    "order": "12",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "d2285f38-da2c-4160-b5d4-9d1b3a99f385",
+    "children": [
+      {
+        "id": "indikator_phbs",
+        "name": "indikator_phbs",
+        "label": "Indikator Perilaku Hidup Bersih dan Sehat (PHBS",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "poin_a",
+            "name": "poin_a",
+            "label": "Persalinan ditolong oleh tenaga kesehatan.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_b",
+            "name": "poin_b",
+            "label": "Pemberian ASI Eksklusif pada bayi usia 0 - 6 bulan",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_c",
+            "name": "poin_c",
+            "label": "Menimbang berat badan balita setiap bulan.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_d",
+            "name": "poin_d",
+            "label": "Menggunakan air bersih yang memenuhi syarat kesehatan.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_e",
+            "name": "poin_e",
+            "label": "Mencuci tangan dengan air bersih dan sabun",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_f",
+            "name": "poin_f",
+            "label": "Menggunakan jamban sehat.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_g",
+            "name": "poin_g",
+            "label": "Melakukan pemberantasan sarang nyamuk di rumah dan lingkungannya sekali seminggu.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_h",
+            "name": "poin_h",
+            "label": "Mengkonsumsi sayuran dan atau buah setiap hari.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_i",
+            "name": "poin_i",
+            "label": "Melakukan aktifitas fisik atau olahraga.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          },
+          {
+            "id": "poin_j",
+            "name": "poin_j",
+            "label": "Tidak merokok di dalam rumah.",
+            "type": "radio",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|string",
+            "options": [
+              {
+                "value": "ya",
+                "text": "Ya"
+              },
+              {
+                "value": "tidak",
+                "text": "Tidak"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "conclution",
+        "name": "conclution",
+        "label": "Kesimpulan",
+        "type": "textarea",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "Jelaskan kesimpulan dari seluruh penilaian.",
+        "validation": "required|string"
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Catatan",
+    "visible": true,
+    "order": "13",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "fad5cb39-ecf0-4373-a220-9c15d08f7e43",
+    "children": [
+      {
+        "id": "catatan_hasil",
+        "name": "catatan_hasil",
+        "label": "Catatan Tambahan Hasil Kunjungan Rumah",
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "no_kunjungan",
+            "name": "no_kunjungan",
+            "label": "Nomor Kunjungan",
+            "type": "text",
+            "is_required": true,
+            "placeholder": "Masukan no kunjungan",
+            "validation": "required|string|min:1|max:50"
+          },
+          {
+            "id": "date",
+            "name": "date",
+            "label": "Tanggal",
+            "type": "date",
+            "is_required": true,
+            "placeholder": "mm/dd/yyyy",
+            "validation": "required|date"
+          },
+          {
+            "id": "notes",
+            "name": "notes",
+            "label": "Catatan, Kesimpulan dan Rencana Tindak Lanjut",
+            "type": "textarea",
+            "is_required": true,
+            "placeholder": "Masukan Catatan, Kesimpulan dan Rencana Tindak Lanjut",
+            "validation": "required|string"
+          }
+        ]
+      }
+    ],
+    "is_multiple": true
+  },
+  {
+    "type": "heading",
+    "label": "Diagnosis Holistik",
+    "visible": true,
+    "order": "14",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "f5440ef3-9a5b-4aa9-9915-e2bf96c89cbf",
+    "children": [
+      {
+        "id": "diagnosis_psycho",
+        "name": "diagnosis_psycho",
+        "label": "Diagnosis Psiko-Sosial dan Kultural-Spiritual",
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": null,
+        "validation": "required|string"
+      },
+      {
+        "id": "diagnosis_holistic",
+        "name": "diagnosis_holistic",
+        "label": "Diagnosis Holistik",
+        "type": "richtext",
+        "description": "Diagnosis Klinis plus Psiko-Sosial & Kultural-Spiritual",
+        "is_required": "1",
+        "placeholder": "Diagnosis Klinis plus Psiko-Sosial & Kultural-Spiritual",
+        "validation": "required|string"
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Rencana Pengelolaan Komprehensif",
+    "visible": true,
+    "order": "15",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "6bd535a8-4214-4285-9525-9303ecf2b1b4",
+    "children": [
+      {
+        "id": "upaya_promotif",
+        "name": "upaya_promotif",
+        "label": "Upaya Promotif",
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "<p>Edukasi kepada pasien dan anggota keluarganya (minimal satu anggota keluarga), tentang :</p><ol><li>Gambaran bahwa penyakit</li><li>Gambaran terkait  penyebab, faktor resiko, penatalaksanaan, dan komplikasi</li><li>Pentingnya melakukan modifikasi gaya hidup</li><li>Pentingnya minum obat sesuai anjuran dokter (teratur dan tepat dosis) untuk meminimalkan terjadinya komplikasi dan juga menyampaikan kendala yang dialami selama menjalani pengobatan kepada dokter yang merawat</li><li>Pentingnya periksa rutin untuk monitoring atau pemantauan penyakit</li><li>Pentingnya menyimpan dokumen hasil setiap pemeriksaan atau mencatatnya sendiri dalam satu buku untuk memantau perkembangan penyakit pasien</li><li>Pentingnya mempertahankan dukungan keluarga dalam pengelolahan penyakit pasien</li></ol>",
+        "validation": "required|string"
+      },
+      {
+        "id": "upaya_preventif",
+        "name": "upaya_preventif",
+        "label": "Upaya Preventatif",
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "<p>Antara lain:</p><ol><li>Mengatur pola makan yang baik </li><li>Melakukan aktivitas fisik secara teratur minimal 30 menit/hari kemudiaan mempetahankan kebiasaan yang sudah baik. </li><li>Menjaga istirahat yang cukup minimal 6-8 jam/hari. </li><li>Melakukan manajemen stress yang baik </li><li>Berhenti merokok dengan dibantu dengan konseling 5A dan 5R, jika diperlukan dengan terapi SEFT&nbsp;</li></ol>",
+        "validation": "required|string"
+      },
+      {
+        "id": "upaya_kuratif",
+        "name": "upaya_kuratif",
+        "label": "Upaya Kuratif",
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "<p>Uraikan tentang obat yang harus dikonsumsi</p>",
+        "validation": "required|string"
+      },
+      {
+        "id": "upaya_rehabilitatif",
+        "name": "upaya_rehabilitatif",
+        "label": "Upaya Rehabilitatif",
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "<p>Mengajarkan pasien senam atau gerakan sesuai penyakitnya</p>",
+        "validation": "required|string"
+      },
+      {
+        "id": "upaya_paliatif",
+        "name": "upaya_paliatif",
+        "label": "Upaya Paliatif",
+        "type": "richtext",
+        "description": null,
+        "is_required": "1",
+        "placeholder": "<ol><li>Mempertahankan hubungan yang baik dengan anggota keluarga dan orang- orang terdekat. </li><li>Menjelaskan dan menekankan peran serta dukungan keluarga atau orang- orang terdekat pasien dalam pengelolaan penyakit pasien. </li><li>Menyerahkan hasil pada Tuhan yang menyembuhkan, memperkuat usaha untuk mengendalikan penyakitnya.</li></ol>",
+        "validation": "required|string"
+      }
+    ],
+    "is_multiple": false
+  },
+  {
+    "type": "heading",
+    "label": "Pemeriksaan Penunjang",
+    "visible": true,
+    "order": "5",
+    "endpoint": "/patients/forms/sub-data",
+    "id": "7a80dd7c-4ded-489d-977b-474f719a9942",
+    "children": [
+      {
+        "id": "laboratorium_a",
+        "name": "laboratorium_a",
+        "label": "Laboratorium",
+        "type": "heading",
+        "description": "Hasil Serial",
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "lab_date_a",
+            "name": "lab_date_a",
+            "label": "Tanggal",
+            "type": "date",
+            "is_required": true,
+            "placeholder": null,
+            "validation": "required|date"
+          }
+        ]
+      },
+      {
+        "id": "lab_table_a",
+        "name": "lab_table_a",
+        "label": null,
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "jenis_pemeriksaan": "Glukosa Darah Sewaktu",
+            "hasil": null,
+            "nilai_rujukan": "70-130",
+            "satuan": "Mg/dL"
+          }
+        ]
+      },
+      {
+        "id": "laboratorium_b",
+        "name": "laboratorium_b",
+        "label": null,
+        "type": "heading",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": null,
+        "items": [
+          {
+            "id": "lab_date_b",
+            "name": "lab_date_b",
+            "label": "Tanggal",
+            "type": "date",
+            "is_required": false,
+            "placeholder": null,
+            "validation": "nullable|date"
+          }
+        ]
+      },
+      {
+        "id": "lab_table_b",
+        "name": "lab_table_b",
+        "label": null,
+        "type": "table",
+        "description": null,
+        "is_required": "0",
+        "placeholder": null,
+        "validation": "array",
+        "data": [
+          {
+            "jenis_pemeriksaan": "Glukosa Puasa",
+            "hasil": null,
+            "nilai_rujukan": "90-100",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "HbAlC (NGSP)",
+            "hasil": null,
+            "nilai_rujukan": "<5,7",
+            "satuan": "%"
+          },
+          {
+            "jenis_pemeriksaan": "HbAlC (IFCC)",
+            "hasil": null,
+            "nilai_rujukan": "<42",
+            "satuan": "Mmol/mol"
+          },
+          {
+            "jenis_pemeriksaan": "Ureum",
+            "hasil": null,
+            "nilai_rujukan": "10-50",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "Creatinin",
+            "hasil": null,
+            "nilai_rujukan": "<1,20",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "Kolesterol Total",
+            "hasil": null,
+            "nilai_rujukan": "<200",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "HDL-Kolesterol",
+            "hasil": null,
+            "nilai_rujukan": "40-50",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "LDL-Kolesterol",
+            "hasil": null,
+            "nilai_rujukan": "<100",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "Trigliserid",
+            "hasil": null,
+            "nilai_rujukan": "<150",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "Rasio Kolesterol / HDL Kolesterol",
+            "hasil": null,
+            "nilai_rujukan": "<5",
+            "satuan": "Mg/dL"
+          },
+          {
+            "jenis_pemeriksaan": "Mikroalbumin Kuantitatif (URINE)",
+            "hasil": null,
+            "nilai_rujukan": "<2",
+            "satuan": "Mg/dL"
+          }
+        ]
+      },
+      {
+        "id": "radiologi",
+        "name": "radiologi",
+        "label": "Radiologi",
+        "type": "textarea",
+        "description": null,
+        "is_required": "0",
+        "placeholder": "Masukan radiologi",
+        "validation": "nullable|string"
+      }
+    ],
+    "is_multiple": false
+  }
+]
