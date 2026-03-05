@@ -10,17 +10,26 @@
     'readonly' => false,
     'description' => '',
 ])
+
 <div class="mb-5">
-    <label for="{{ $id }}" class="form-label">{{ $label }} {!! $required ? '<span class="text-danger">*</span>' : '' !!}</label>
-    <input type="{{ $type }}" {{ $attributes->merge([
-        'class' => 'form-control',
-    ]) }}
-        id="{{ $id }}" name="{{ $name }}" value="{{ $value }}"
+    <label for="{{ $id }}" class="block mb-2 text-sm font-medium text-gray-900">
+        {{ $label }}
+        {!! $required ? '<span class="text-red-500">*</span>' : '' !!}
+    </label>
+
+    <input type="{{ $type }}" id="{{ $id }}" name="{{ $name }}" value="{{ $value }}"
+        {{ $attributes->merge([
+            'class' =>
+                'border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-gray-500 focus:border-gray-500 block w-full p-2.5',
+        ]) }}
         @if ($disabled) disabled @endif @if ($readonly) readonly @endif
-        @if ($placeholder) placeholder="{{ $placeholder }}" 
-        @else placeholder="Enter {{ Str::lower($label) }}" @endif />
+        @if ($placeholder) placeholder="{{ $placeholder }}"
+        @else
+            placeholder="Enter {{ Str::lower($label) }}" @endif />
 
     @if ($description)
-        <small class="text-muted">{{ $description }}</small>
+        <p class="mt-1 text-sm text-gray-500">
+            {{ $description }}
+        </p>
     @endif
 </div>

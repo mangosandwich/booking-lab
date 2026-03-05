@@ -4,13 +4,13 @@
             <h1 class="text-xl font-bold text-zinc-900">Configuration Role</h1>
 
             <div class="flex items-center gap-3">
-
-                <a href="{{ route('configuration.roles.create') }}"
-                    class="flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    Add Role
-                </a>
-
+                @can('create configuration/roles')
+                    <a href="{{ route('configuration.roles.create') }}"
+                        class="action flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Add Role
+                    </a>
+                @endcan
                 <div class="relative">
                     <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400"></i>
 

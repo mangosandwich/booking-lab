@@ -35,31 +35,31 @@ Route::middleware('auth')->group(function () {
         Route::resource('users', UserController::class);
     });
 
-    Route::get('/patients/forms', [PatientController::class, 'createPatient'])->name('patients.createForm');
-    Route::post('/patients/forms/{formId}', [PatientController::class, 'storePatient'])->name('patients.storePatient');
-    Route::post('/patients/forms/sub-data/{formId}', [PatientController::class, 'storePatientSubData'])->name('patients.storePatientSubData');
-    Route::delete('/patients/forms/{formId}/sub-data/{id}', [PatientController::class, 'deletePatientSubData'])->name('patients.deletePatientSubData');
-    Route::get('/patients/{id}/documents', [PatientController::class, 'documents']);
-    Route::resource('patients', PatientController::class);
+    // Route::get('/patients/forms', [PatientController::class, 'createPatient'])->name('patients.createForm');
+    // Route::post('/patients/forms/{formId}', [PatientController::class, 'storePatient'])->name('patients.storePatient');
+    // Route::post('/patients/forms/sub-data/{formId}', [PatientController::class, 'storePatientSubData'])->name('patients.storePatientSubData');
+    // Route::delete('/patients/forms/{formId}/sub-data/{id}', [PatientController::class, 'deletePatientSubData'])->name('patients.deletePatientSubData');
+    // Route::get('/patients/{id}/documents', [PatientController::class, 'documents']);
+    // Route::resource('patients', PatientController::class);
     
-    Route::get('/form-config/{formId}/item/{configId}', [FormConfigController::class, 'createFormConfigItem'])->name('form-config.createFormConfigItem');
-    Route::post('/form-config/{formId}/item/{configId}', [FormConfigController::class, 'storeFormConfigItem'])->name('form-config.storeFormConfigItem');
-    Route::delete('/form-config/forms/{formId}/sub-data/{id}', [FormConfigController::class, 'deleteConfigForm'])->name('form-config.deleteConfigForm');
+    // Route::get('/form-config/{formId}/item/{configId}', [FormConfigController::class, 'createFormConfigItem'])->name('form-config.createFormConfigItem');
+    // Route::post('/form-config/{formId}/item/{configId}', [FormConfigController::class, 'storeFormConfigItem'])->name('form-config.storeFormConfigItem');
+    // Route::delete('/form-config/forms/{formId}/sub-data/{id}', [FormConfigController::class, 'deleteConfigForm'])->name('form-config.deleteConfigForm');
 
-    Route::get('/form-config/create/config/{formId}', [FormConfigController::class, 'createFormConfig'])->name('form-config.createConfig');
-    Route::post('/form-config/create/config', [FormConfigController::class, 'storeFormConfig'])->name('form-config.storeConfig');
+    // Route::get('/form-config/create/config/{formId}', [FormConfigController::class, 'createFormConfig'])->name('form-config.createConfig');
+    // Route::post('/form-config/create/config', [FormConfigController::class, 'storeFormConfig'])->name('form-config.storeConfig');
 
-    Route::get('/form-config/edit/{formId}/config/{configId}', [FormConfigController::class, 'editFormConfig'])->name('form-config.editFormConfig');
-    Route::post('/form-config/edit/config', [FormConfigController::class, 'updateFormConfig'])->name('form-config.updateFormConfig');
+    // Route::get('/form-config/edit/{formId}/config/{configId}', [FormConfigController::class, 'editFormConfig'])->name('form-config.editFormConfig');
+    // Route::post('/form-config/edit/config', [FormConfigController::class, 'updateFormConfig'])->name('form-config.updateFormConfig');
 
-    Route::get('/form-config/create/{id}', [FormConfigController::class, 'show'])->name('form-config.showConfig');
-    Route::get('/form-config/{module}/preview', [FormConfigController::class, 'previewForm'])->name('form-config.previewForm');
-    // Route::get('/form-config/{id}/documents', [FormConfigController::class, 'documents']);
+    // Route::get('/form-config/create/{id}', [FormConfigController::class, 'show'])->name('form-config.showConfig');
+    // Route::get('/form-config/{module}/preview', [FormConfigController::class, 'previewForm'])->name('form-config.previewForm');
+    // // Route::get('/form-config/{id}/documents', [FormConfigController::class, 'documents']);
 
-    Route::get('/form-config/{id}/form-definition', [FormConfigController::class, 'showFormDefinition'])->name('form-config.showFormDefinition');
-    Route::resource('form-config', FormConfigController::class);
+    // Route::get('/form-config/{id}/form-definition', [FormConfigController::class, 'showFormDefinition'])->name('form-config.showFormDefinition');
+    // Route::resource('form-config', FormConfigController::class);
 
-    Route::get('/genogram', [GenogramController::class, 'index'])->name('genogram.index');
+    // Route::get('/genogram', [GenogramController::class, 'index'])->name('genogram.index');
 
 // Route untuk halaman (Blade)
     Route::get('/attendances', [AttendanceController::class, 'pageIndex']);

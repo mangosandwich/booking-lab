@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $faker = Factory::create();
-        $users=['lecturer', 'assessment', 'administrator', 'superadmin'];
+        $users=['superadmin','administrator', 'student'];
 
         $default=[
             'password' => bcrypt('password'),

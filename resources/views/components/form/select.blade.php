@@ -10,7 +10,7 @@
     'dataAttributes' => [],
     'required' => false,
     'disabled' => false,
-    'name',
+    'name' => '',
 ])
 
 @php
@@ -33,47 +33,64 @@
     }
 @endphp
 
-@if ($label)
-    <label for="{{ $id }}" class="form-label">{{ $label }} {!! $required ? '<span class="text-danger">*</span>' : '' !!}</label>
-@endif
+<div class="mb-5">
 
-<div class="mb-3">
-    @if ($icon)
-        <div class="input-group-text pt-0">
-            <i id="preview" class="{{ $value }}"></i>
-        </div>
+    @if ($label)
+        <label for="{{ $id }}" class="block mb-2 text-sm font-medium text-gray-900">
+            {{ $label }}
+            {!! $required ? '<span class="text-red-500">*</span>' : '' !!}
+        </label>
     @endif
 
-    <select {{ $attributes->merge([
-        'class' => 'form-select',
-    ]) }} name="{{ $name }}"
-        id="{{ $id }}" @if ($disabled) disabled @endif>
-        {{-- @if (!$attributes->get('data-tags'))
-            <option selected value="">{{ $placeholder }}</option>
-        @endif --}}
+    <div class="relative">
 
-        @foreach ($options as $key => $option)
-            @php
+        @if ($icon)
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                <i id="preview" class="{{ $value }}"></i>
+            </span>
+        @endif
 
-                $currentOptionValue = is_scalar($option) ? $option : parseTemplate($optionValue, $option);
-                $currentOptionLabel = is_scalar($option) ? $option : parseTemplate($optionLabel, $option);
+        <select
+            {{ $attributes->merge([
+                'class' =>
+                    'bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 ' .
+                    ($icon ? 'pl-10' : ''),
+            ]) }}
+            name="{{ $name }}" id="{{ $id }}" @if ($disabled) disabled @endif>
 
-                $attributesString = '';
-                if (!empty($dataAttributes)) {
-                    foreach ($dataAttributes as $attrName => $sourceTemplate) {
-                        $attrValue = is_scalar($option) ? '' : parseTemplate($sourceTemplate, $option);
-                        $attributesString .= ' data-' . e($attrName) . '="' . e($attrValue) . '"';
+            @if ($placeholder)
+                <option value="">{{ $placeholder }}</option>
+            @endif
+
+            @foreach ($options as $key => $option)
+                @php
+                    $currentOptionValue = is_scalar($option) ? $option : parseTemplate($optionValue, $option);
+                    $currentOptionLabel = is_scalar($option) ? $option : parseTemplate($optionLabel, $option);
+
+                    $attributesString = '';
+
+                    if (!empty($dataAttributes)) {
+                        foreach ($dataAttributes as $attrName => $sourceTemplate) {
+                            $attrValue = is_scalar($option) ? '' : parseTemplate($sourceTemplate, $option);
+
+                            $attributesString .= ' data-' . e($attrName) . '="' . e($attrValue) . '"';
+                        }
                     }
-                }
-            @endphp
+                @endphp
 
-            <option value="{{ $currentOptionValue }}"
-                @if (is_array($value)) @selected(in_array($currentOptionValue, $value)) @else @selected($value == $currentOptionValue) @endif
-                {!! $attributesString !!}>
-                {{ $currentOptionLabel }}
-            </option>
-        @endforeach
+                <option value="{{ $currentOptionValue }}"
+                    @if (is_array($value)) @selected(in_array($currentOptionValue, $value))
+@else
+@selected($value == $currentOptionValue) @endif
+                    {!! $attributesString !!}>
+                    {{ $currentOptionLabel }}
+                </option>
+            @endforeach
 
-        {{ $slot }}
-    </select>
+            {{ $slot }}
+
+        </select>
+
+    </div>
+
 </div>

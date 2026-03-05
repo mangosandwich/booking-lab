@@ -72,8 +72,8 @@ function initializeMultipleQuillEditors(configs) {
                 if (container) {
                     container.classList.add(
                         "border",
-                        "border-danger",
-                        "rounded",
+                        "border-red-500",
+                        "rounded-lg",
                     );
                 }
             }
@@ -111,8 +111,8 @@ function select2Init(context = document) {
             }
 
             $select.select2({
-                dropdownParent: $select.closest(".modal").length
-                    ? $select.closest(".modal")
+                dropdownParent: $select.closest("#basicModal").length
+                    ? $select.closest("#basicModal")
                     : $(document.body),
                 theme: "bootstrap-5",
                 allowClear: true,
@@ -132,7 +132,7 @@ function hideHud() {
 function tagsInit(placeholder = "Nama Sub topik; Nama Sub topik") {
     $(".tags").each(function () {
         $(".tags").select2({
-            dropdownParent: $(this).closest(".modal"),
+            dropdownParent: $(this).closest("#basicModal"),
             theme: "bootstrap-5",
             tags: true,
             tokenSeparators: [",", ";"],
@@ -142,38 +142,57 @@ function tagsInit(placeholder = "Nama Sub topik; Nama Sub topik") {
     });
 }
 
-function showToast(status = "success", message) {
-    const toastEl = document.createElement("div");
-    toastEl.className = `bs-toast toast toast-placement-ex top-0 end-0 m-2 ${
-        status === "success"
-            ? "bg-success"
-            : status === "error"
-              ? "bg-danger"
-              : ""
-    }`;
-    toastEl.role = "alert";
-    toastEl.ariaLive = "assertive";
-    toastEl.ariaAtomic = "true";
-    toastEl.setAttribute("data-bs-delay", "3000");
+function showToast(status = "success", message = "") {
+    const icons = {
+        success: `
+        <div class="inline-flex items-center justify-center shrink-0 w-8 h-8 text-green-500 bg-green-100 rounded-lg">
+            ✓
+        </div>`,
 
-    toastEl.innerHTML = `
-            <div class="toast-header text-white">
-                <i class="icon-base bx bx-bell me-2"></i>
-                <div class="me-auto fw-medium">${status.toUpperCase()}</div>
-                <small>Now</small>
-                <button type="button" class="btn-close btn-close-white bg-danger" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-            <div class="toast-body">${message}</div>
+        error: `
+        <div class="inline-flex items-center justify-center shrink-0 w-8 h-8 text-red-500 bg-red-100 rounded-lg">
+            ✕
+        </div>`,
+
+        warning: `
+        <div class="inline-flex items-center justify-center shrink-0 w-8 h-8 text-yellow-500 bg-yellow-100 rounded-lg">
+            !
+        </div>`,
+    };
+
+    const id = "toast-" + Date.now();
+
+    const toast = `
+<div id="${id}" 
+class="flex items-start w-full max-w-xs p-4 text-gray-500 bg-white rounded-lg shadow-sm" 
+role="alert">
+        
+    ${icons[status] ?? icons.success}
+
+    <div class="ms-3 text-sm font-normal flex-1 min-w-0 break-words">
+        ${message}
+    </div>
+
+    <button type="button"
+        class="ms-auto text-gray-400 hover:text-gray-900 rounded-lg p-1.5 inline-flex items-center justify-center h-8 w-8"
+        onclick="document.getElementById('${id}').remove()">
+        ✕
+    </button>
+
+</div>
 `;
-    document.getElementById("toastContainer").appendChild(toastEl);
 
-    const toast = new bootstrap.Toast(toastEl);
-    toast.show();
+    $("#toastContainer").append(toast);
 
-    toastEl.addEventListener("hidden.bs.toast", () => {
-        toastEl.remove();
-    });
+    // auto close
+    setTimeout(() => {
+        $("#" + id).remove();
+    }, 3000);
 }
+
+$(document).on("click", ".toast-close", function () {
+    $(this).closest("div").remove();
+});
 
 function handleAction(datatable, onShowAction, onSuccessAction) {
     $(".content-wrapper").on("click", ".action", function (e) {
@@ -197,52 +216,108 @@ function handleAction(datatable, onShowAction, onSuccessAction) {
 function handleDelete(datatable, onSuccessAction) {
     $("#" + datatable).on("click", ".delete", function (e) {
         e.preventDefault();
-        Swal.fire({
-            title: "Are you sure?",
-            text: "You won't be able to revert this!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, delete it!",
-            cancelButtonText: "No, cancel!",
-        }).then((result) => {
-            if (result.isConfirmed) {
-                handleAjax(this.href, "DELETE")
-                    .onSuccess((res) => {
-                        onSuccessAction && onSuccessAction(res);
-                        showToast(res.status, res.message);
-                        window.LaravelDataTables[datatable].ajax.reload(
-                            null,
-                            false,
-                        );
-                    }, false)
-                    .execute();
-            }
+
+        const url = this.href;
+
+        showConfirmModal(() => {
+            handleAjax(url, "DELETE")
+                .onSuccess((res) => {
+                    onSuccessAction && onSuccessAction(res);
+                    showToast(res.status, res.message);
+
+                    window.LaravelDataTables[datatable].ajax.reload(
+                        null,
+                        false,
+                    );
+                }, false)
+                .execute();
         });
     });
+}
+function showConfirmModal(onConfirm) {
+    const modal = $("#confirmModal");
+
+    modal.html(`
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 transform transition-all scale-95 opacity-0"
+             id="confirmModalPanel">
+
+            <h2 class="text-lg font-bold text-zinc-900 mb-2">
+                Confirm Delete
+            </h2>
+
+            <p class="text-sm text-zinc-500 mb-6">
+                This action cannot be undone.
+            </p>
+
+            <div class="flex justify-end gap-3">
+                <button id="cancelConfirm"
+                    class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 rounded-xl text-sm font-medium transition">
+                    Cancel
+                </button>
+
+                <button id="confirmDelete"
+                    class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-bold transition">
+                    Delete
+                </button>
+            </div>
+        </div>
+    `);
+
+    modal.removeClass("hidden").addClass("flex");
+    setTimeout(() => {
+        $("#confirmModalPanel")
+            .removeClass("scale-95 opacity-0")
+            .addClass("scale-100 opacity-100");
+    }, 10);
+    $("#cancelConfirm").on("click", closeConfirmModal);
+    modal.on("click", function (e) {
+        if (e.target === this) closeConfirmModal();
+    });
+    $("#confirmDelete").on("click", function () {
+        closeConfirmModal();
+        onConfirm && onConfirm();
+    });
+}
+
+function closeConfirmModal() {
+    $("#confirmModalPanel")
+        .removeClass("scale-100 opacity-100")
+        .addClass("scale-95 opacity-0");
+
+    setTimeout(() => {
+        $("#confirmModal").addClass("hidden").html("");
+    }, 200);
 }
 
 function submitLoader(formId = "#form_action") {
     const button = $(formId).find('button[type="submit"]');
 
     function show() {
-        button
-            .addClass("btn-load")
-            .attr("disabled", true)
-            .html(
-                '<span class="d-flex align-items-center"><span class="spinner-border spinner-border flex-shrink-0" style="width: 1.2rem; height: 1.2rem"></span><span class="flex-grow-1 ms-2">Loading...</span></span>',
-            );
+        button.attr("disabled", true).html(`
+                <span class="flex items-center gap-2">
+                    <svg class="animate-spin h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24">
+                        <circle class="opacity-25"
+                            cx="12" cy="12" r="10"
+                            stroke="currentColor"
+                            stroke-width="4"></circle>
+                        <path class="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v8H4z">
+                        </path>
+                    </svg>
+                    Loading...
+                </span>
+            `);
     }
 
     function hide(text = "Save") {
-        button.removeClass("btn-load").removeAttr("disabled").text(text);
+        button.removeAttr("disabled").text(text);
     }
 
-    return {
-        show,
-        hide,
-    };
+    return { show, hide };
 }
 
 function formFormSubmit(selector) {
@@ -258,24 +333,18 @@ function formFormSubmit(selector) {
                 contentType: false,
                 processData: false,
                 beforeSend: function () {
-                    $(_form).find(".is-invalid").removeClass("is-invalid");
-                    $(_form).find(".invalid-feedback").remove();
+                    $(_form)
+                        .find(".border-red-500")
+                        .removeClass(
+                            "border border-red-500 focus:border-red-500 focus:ring-red-500",
+                        );
+                    $(_form).find(".text-red-500").remove();
 
                     submitLoader().show();
                 },
                 success: (res) => {
                     if (_this.runDefaultSuccessCallback) {
-                      $("#basicModal")
-                          .find("> div:last-child")
-                          .removeClass("scale-100 opacity-100")
-                          .addClass("scale-95 opacity-0");
-
-                      setTimeout(() => {
-                          $("#basicModal")
-                              .addClass("hidden")
-                              .removeClass("flex")
-                              .html("");
-                      }, 200);
+                        $("#basicModal").addClass("hidden").html("");
                         showToast(res.status, res.message);
                     }
 
@@ -302,10 +371,11 @@ function formFormSubmit(selector) {
                     if (errors && typeof errors === "object") {
                         for (let [key, message] of Object.entries(errors)) {
                             $(`[name="${key}"]`)
-                                .addClass("is-invalid")
-                                .parent()
-                                .append(
-                                    `<div class="invalid-feedback">${message}</div>`,
+                                .addClass(
+                                    "border border-red-500 focus:border-red-500 focus:ring-red-500",
+                                )
+                                .after(
+                                    `<p class="mt-1 text-sm text-red-500">${message}</p>`,
                                 );
 
                             //handling ungtu editor
@@ -358,29 +428,19 @@ function handleAjax(url, method = "GET", data = {}) {
             success: (res) => {
                 if (this.runDefaultSuccessCallback) {
                     const modal = $("#basicModal");
-
-                    modal.html(`
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm modal-close"></div>
-    <div class="relative bg-white w-full max-w-2xl mx-4 rounded-3xl shadow-2xl
-                transform scale-95 opacity-0 transition-all duration-200">
-        ${res}
-    </div>
-`);
-
-                    modal.removeClass("hidden").addClass("flex");
-
-                    setTimeout(() => {
-                        modal
-                            .find("> div:last-child")
-                            .removeClass("scale-95 opacity-0")
-                            .addClass("scale-100 opacity-100");
-                    }, 10);
+                    modal.removeClass("hidden").addClass("flex").html(res);
                 }
                 this.onSuccessCallback && this.onSuccessCallback(res);
             },
             error: function (err) {
-                const errors = err.responseJSON?.errors;
-                showToast("error", errors);
+                let message =
+                    err.responseJSON?.message ||
+                    Object.values(err.responseJSON?.errors || {})
+                        .flat()
+                        .join(", ") ||
+                    "Something went wrong";
+
+                showToast("error", message);
             },
         });
     }
@@ -438,18 +498,10 @@ const hoverScroll = (selector) => {
             passive: false,
         },
     );
-
-    $(document).on("click", ".modal-close", function () {
-        const modal = $("#basicModal");
-        const panel = modal.find("> div:last-child");
-
-        panel
-            .removeClass("scale-100 opacity-100")
-            .addClass("scale-95 opacity-0");
-
-        setTimeout(() => {
-            modal.addClass("hidden").removeClass("flex");
-            modal.html("");
-        }, 200);
-    });
 };
+
+$(document).ready(function () {
+    $(document).on("click", ".modal-close", function () {
+        $("#basicModal").removeClass("flex").addClass("hidden").html("");
+    });
+});

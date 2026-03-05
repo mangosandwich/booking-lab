@@ -2,12 +2,22 @@
     @if ($data->id)
         @method('PUT')
     @endif
-    <div class="row">
-        <div class="col-md-6">
-            <x-form.input name="name" label="Menu Name" value="{{ $data->name }}" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <x-form.input 
+                name="name" 
+                label="Permission Name" 
+                :value="$data->name" 
+            />
         </div>
-        <div class="col-md-6">
-            <x-form.input name="guard_name" label="Guard Name" value="{{ $data->guard_name }}" />
+
+        <div>
+            <x-form.input 
+                name="guard_name" 
+                label="Guard Name" 
+                :value="$data->guard_name" 
+            />
         </div>
     </div>
 </x-form.modal>

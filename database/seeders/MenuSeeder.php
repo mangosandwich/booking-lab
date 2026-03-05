@@ -6,6 +6,8 @@ use App\Models\Configuration\Menu;
 use App\Traits\HasMenuPermission;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
+
 
 class MenuSeeder extends Seeder
 {
@@ -15,11 +17,19 @@ class MenuSeeder extends Seeder
     {
         Cache::forget('menus');
 
-        // Config
+
+        // Kosongkan table menu dan table terkait jika perlu
+        // Pastikan mematikan foreign key check jika ada relasi yang ketat
+        Schema::disableForeignKeyConstraints();
+        Menu::truncate();
+        // Jika ingin hapus permission terkait menu juga:
+        // \DB::table('permissions')->delete();
+        Schema::enableForeignKeyConstraints();
+        //Config
         $mm = Menu::firstOrCreate(['url' => 'configuration'], [
             'name' => 'Configuration',
             'category' => 'MANAGEMENT',
-            'icon' => 'settings',
+            'icon' => 'cog',
         ]);
         $this->attachMenuPermission($mm, ['read'], ['administrator']);
 
@@ -76,5 +86,6 @@ class MenuSeeder extends Seeder
             'category' => 'Settings',
             'icon' => 'calendar-plus', 
         ]);
+        $this->attachMenuPermission($mm, null, ['administrator', 'student']);
     }
 }

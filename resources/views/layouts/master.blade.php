@@ -11,10 +11,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -75,10 +71,13 @@
 <body class="bg-zinc-50 text-zinc-900 selection:bg-zinc-900 selection:text-white">
     <div class="flex flex-col min-h-screen">
         @include('layouts.header')
-
-        <div id="basicModal" class="fixed inset-0 z-50 hidden items-center justify-center">
+        <div id="confirmModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
         </div>
-        <main id="main-content" class="flex-1 max-w-7xl mx-auto w-full p-6">
+        <div id="basicModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+        </div>
+        <div id="toastContainer" class="fixed top-5 right-5 z-50 space-y-3"></div>
+        <main id="main-content" class="content-wrapper flex-1 max-w-7xl mx-auto w-full p-6">
             {{-- <div id="dashboard-view" class="tab-content grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <aside class="lg:col-span-3 space-y-6">
                     <h3 class="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-4">Available Labs</h3>
@@ -372,6 +371,13 @@
         </div>
     </div> --}}
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @stack('jsLibrary')
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.datatables.net/v/bs5/dt-1.12.1/datatables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+    <script src="{{ asset('') }}assets/js/main.js"></script>
     <script>
         $(document).ready(function() {
             let state = {
@@ -910,8 +916,6 @@
 
         });
     </script>
-    <script src="https://cdn.datatables.net/v/bs5/dt-1.12.1/datatables.min.js"></script>
-    <script src="{{ asset('') }}assets/js/main.js"></script>
     @stack('js')
 </body>
 

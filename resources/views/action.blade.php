@@ -45,15 +45,16 @@
         @foreach ($actions as $key => $item)
 
             @php
-                $class = 'text-zinc-700 hover:bg-zinc-50';
+                $class = 'action text-zinc-700 hover:bg-zinc-50';
                 $icon  = 'eye';
 
                 if ($key == 'Delete') {
-                    $class = 'text-red-600 hover:bg-red-50 delete';
+                    $class = 'delete text-red-600 hover:bg-red-50';
                     $icon  = 'trash-2';
                 } elseif ($key == 'Edit') {
                     $icon = 'pencil';
                 } elseif ($key == 'Approve') {
+                    $class = 'approve';
                     $icon = 'check-circle';
                 }
             @endphp
