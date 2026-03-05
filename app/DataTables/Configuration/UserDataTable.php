@@ -6,14 +6,9 @@ use App\Models\User;
 use App\Traits\DatatableHelper;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
-use Yajra\DataTables\Html\Builder as HtmlBuilder;
-use Yajra\DataTables\Html\Button;
-use Yajra\DataTables\Html\Column;
-use Yajra\DataTables\Html\Editor\Editor;
-use Yajra\DataTables\Html\Editor\Fields;
-use Yajra\DataTables\Services\DataTable;
+use App\DataTables\BaseDataTable;
 
-class UserDataTable extends DataTable
+class UserDataTable extends BaseDataTable
 {
     use DatatableHelper;
     /**
@@ -55,47 +50,9 @@ class UserDataTable extends DataTable
     /**
      * Optional method if you want to use the html builder.
      */
-    public function html(): HtmlBuilder
+    protected function getTableId(): string
     {
-        return $this->builder()
-            ->setTableId('user-table')
-            ->columns($this->getColumns())
-            ->minifiedAjax()
-
-            ->dom('t')
-            ->ordering(false)
-            ->searching(false)
-            ->paging(true)
-            ->info(true)
-
-            ->drawCallback("function(settings) {
-
-            $('#user-table thead tr')
-                .addClass('bg-zinc-50 border-b border-zinc-200');
-
-            $('#user-table tbody')
-                .addClass('divide-y divide-zinc-100');
-
-            $('#user-table tbody tr')
-                .addClass('hover:bg-zinc-50/50 transition-colors');
-
-            $('#user-table tbody td')
-                .addClass('px-6 py-4 text-sm text-zinc-600');
-
-            $('.dataTables_paginate')
-                .addClass('flex items-center gap-2');
-
-            $('.dataTables_paginate a')
-                .addClass('px-3 py-1.5 rounded-xl border border-zinc-200 text-sm hover:bg-zinc-50 transition');
-
-            $('.dataTables_paginate .current')
-                .addClass('bg-zinc-900 text-white border-zinc-900');
-
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-
-        }");
+        return 'user-table';
     }
 
     /**
@@ -104,22 +61,22 @@ class UserDataTable extends DataTable
     public function getColumns(): array
     {
         return [
-            Column::make('DT_RowIndex')
+            $this->makeColumn('DT_RowIndex')
                 ->title('No')
                 ->orderable(false)
                 ->searchable(false)
-                ->addClass('text-center px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest'),
-            Column::make('name')->addClass('px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest'),
-            Column::make('email')->addClass('px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest'),
-            Column::make('roles')->addClass('px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest')
+                ->addClass('text-center '),
+            $this->makeColumn('name'),
+            $this->makeColumn('email'),
+            $this->makeColumn('roles')
                 ->title('Roles')
                 ->orderable(false)
                 ->searchable(false),
-            Column::computed('action')
+            $this->makeColumn('action')
                 ->exportable(false)
                 ->printable(false)
                 ->width(60)
-                ->addClass('text-center px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest'),
+                ->addClass('text-center'),
         ];
     }
 

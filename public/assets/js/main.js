@@ -458,6 +458,13 @@ function handleAjax(url, method = "GET", data = {}) {
     };
 }
 
+
+$(document).ready(function () {
+    $(document).on("click", ".modal-close", function () {
+        $("#basicModal").removeClass("flex").addClass("hidden").html("");
+    });
+});
+
 const getGreetingMessage = (name) => {
     const currentTime = new Date();
     const currentHour = currentTime.getHours();
@@ -500,8 +507,57 @@ const hoverScroll = (selector) => {
     );
 };
 
-$(document).ready(function () {
-    $(document).on("click", ".modal-close", function () {
-        $("#basicModal").removeClass("flex").addClass("hidden").html("");
-    });
+function applyGlobalDataTableStyle(tableId) {
+    const wrapper = $("#" + tableId).closest(".dataTables_wrapper");
+
+    // Header
+    $("#" + tableId + " thead tr").addClass(
+        "bg-zinc-50 border-b border-zinc-200",
+    );
+
+    // Body
+    $("#" + tableId + " tbody").addClass("divide-y divide-zinc-100");
+
+    $("#" + tableId + " tbody tr").addClass(
+        "hover:bg-zinc-50/50 transition-colors",
+    );
+
+    $("#" + tableId + " tbody td").addClass("px-6 py-4 text-sm text-zinc-600");
+
+    $("#" + tableId + " tbody td.dataTables_empty").addClass(
+        "text-center py-10 text-zinc-400",
+    );
+
+    // Pagination
+    const paginate = wrapper.find(".dataTables_paginate");
+
+    paginate
+        .find("ul.pagination")
+        .addClass("flex items-center gap-2 list-none p-0 m-0");
+
+    paginate.find("li").addClass("list-none");
+
+    paginate
+        .find("a")
+        .addClass(
+            "px-3 py-1.5 rounded-xl border border-zinc-200 text-sm hover:bg-zinc-50 transition",
+        );
+
+    paginate
+        .find(".active a")
+        .addClass("bg-zinc-900 text-white border-zinc-900");
+
+    paginate.addClass("flex items-center gap-2");
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+$(document).on("draw.dt", function (e) {
+    const tableId = $(e.target).attr("id");
+    if (tableId) {
+        applyGlobalDataTableStyle(tableId);
+    }
 });
+

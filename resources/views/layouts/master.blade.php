@@ -74,124 +74,12 @@
         <div id="confirmModal"
             class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
         </div>
-        <div id="basicModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div id="basicModal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
         </div>
         <div id="toastContainer" class="fixed top-5 right-5 z-50 space-y-3"></div>
         <main id="main-content" class="content-wrapper flex-1 max-w-7xl mx-auto w-full p-6">
-            {{-- <div id="dashboard-view" class="tab-content grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <aside class="lg:col-span-3 space-y-6">
-                    <h3 class="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-4">Available Labs</h3>
-                    <div id="labs-list" class="space-y-3">
-                    </div>
-                    <div class="p-5 bg-zinc-900 rounded-3xl text-white relative overflow-hidden">
-                        <div class="relative z-10">
-                            <h4 class="font-bold mb-2 text-sm">Need Help?</h4>
-                            <p class="text-[10px] text-zinc-400 mb-4">Contact the lab technician for special equipment
-                                requests.</p>
-                            <button
-                                class="w-full bg-white text-zinc-900 py-2 rounded-xl font-bold text-xs hover:bg-zinc-100 transition-all">Contact
-                                Support</button>
-                        </div>
-                        <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
-                    </div>
-                </aside>
-
-                <section class="lg:col-span-9">
-                    <div id="calendar-empty" class="w-full h-full">
-                        <div
-                            class="h-full flex flex-col items-center justify-center text-center p-12 bg-zinc-100/50 rounded-3xl border-2 border-dashed border-zinc-200">
-
-                            <div
-                                class="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm">
-                                <i data-lucide="alert-circle" class="w-10 h-10 text-zinc-300"></i>
-                            </div>
-
-                            <h3 class="text-xl font-bold text-zinc-900">No Lab Selected</h3>
-
-                            <p class="text-zinc-500 max-w-xs mt-2">
-                                Please select a laboratory from the sidebar to
-                                view its schedule and make a booking.
-                            </p>
-
-                        </div>
-                    </div>
-                    <div id="calendar-container"
-                        class="hidden h-full p-6 bg-white rounded-3xl border border-zinc-200 min-h-[600px]">
-                        <div class="mb-6 flex items-center justify-between">
-                            <div>
-                                <h2 id="selected-lab-name" class="text-xl font-bold"></h2>
-                                <p class="text-zinc-500 text-sm">Select a time slot to book this laboratory</p>
-                            </div>
-                            <span
-                                class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-100">Available
-                                Today</span>
-                        </div>
-                        <div id="calendar" class="flex-1"></div>
-                    </div>
-                </section>
-            </div> --}}
-
             <div id="admin-view" class="tab-content space-y-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                    <!-- Total Bookings -->
-                    <div class="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-2.5 rounded-xl bg-blue-50">
-                                <i data-lucide="calendar" class="w-5 h-5 text-blue-600"></i>
-                            </div>
-                            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-100 text-blue-600">
-                                Live
-                            </span>
-                        </div>
-                        <p class="text-sm font-medium text-zinc-500">Total Bookings</p>
-                        <p id="stat-bookings" class="text-2xl font-bold text-zinc-900 mt-1">0</p>
-                    </div>
-
-                    <!-- Active Labs -->
-                    <div class="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-2.5 rounded-xl bg-emerald-50">
-                                <i data-lucide="map-pin" class="w-5 h-5 text-emerald-600"></i>
-                            </div>
-                            <span
-                                class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-600">
-                                Live
-                            </span>
-                        </div>
-                        <p class="text-sm font-medium text-zinc-500">Active Labs</p>
-                        <p id="stat-labs" class="text-2xl font-bold text-zinc-900 mt-1">0</p>
-                    </div>
-
-                    <!-- Total Capacity -->
-                    <div class="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-2.5 rounded-xl bg-violet-50">
-                                <i data-lucide="users" class="w-5 h-5 text-violet-600"></i>
-                            </div>
-                            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-violet-100 text-violet-600">
-                                Live
-                            </span>
-                        </div>
-                        <p class="text-sm font-medium text-zinc-500">Total Capacity</p>
-                        <p id="stat-capacity" class="text-2xl font-bold text-zinc-900 mt-1">0</p>
-                    </div>
-
-                    <!-- Total Users -->
-                    <div class="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="p-2.5 rounded-xl bg-amber-50">
-                                <i data-lucide="users-2" class="w-5 h-5 text-amber-600"></i>
-                            </div>
-                            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-600">
-                                Live
-                            </span>
-                        </div>
-                        <p class="text-sm font-medium text-zinc-500">Total Users</p>
-                        <p id="stat-users" class="text-2xl font-bold text-zinc-900 mt-1">0</p>
-                    </div>
-
-                </div>
+         
 
                 <div id="tab-bookings"
                     class="admin-tab-content space-y-6 transform scale-[0.98] opacity-0 hidden transition-all duration-200">
@@ -229,41 +117,6 @@
                             </thead>
                             <tbody id="bookings-table-body" class="divide-y divide-zinc-100 text-sm">
                             </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div id="tab-users"
-                    class="admin-tab-content space-y-6 transform scale-[0.98] opacity-0 hidden transition-all duration-200">
-
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-lg font-bold text-zinc-900">User Management</h3>
-
-                        <button
-                            class="flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            Add User
-                        </button>
-                    </div>
-
-                    <div class="bg-white rounded-3xl border border-zinc-200 overflow-hidden shadow-sm">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-zinc-50 border-b border-zinc-200">
-                                    <th class="px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
-                                        User Info</th>
-                                    <th class="px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
-                                        Department</th>
-                                    <th class="px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
-                                        Role</th>
-                                    <th class="px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
-                                        Status</th>
-                                    <th
-                                        class="px-6 py-4 text-[10px] font-bold text-zinc-400 uppercase tracking-widest text-right">
-                                        Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="users-table-body" class="divide-y divide-zinc-100 text-sm"></tbody>
                         </table>
                     </div>
                 </div>
@@ -917,6 +770,14 @@
         });
     </script>
     @stack('js')
+    <script>
+        $(function() {
+            let table = window.LaravelDataTables[datatable];
+            $('#custom-search').on('keyup', function() {
+                table.search(this.value).draw();
+            });
+        });
+    </script>
 </body>
 
 </html>

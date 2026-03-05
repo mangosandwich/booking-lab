@@ -81,11 +81,56 @@ class MenuSeeder extends Seeder
         ]);
         $this->attachMenuPermission($sm, null, ['administrator']);
 
-        $mm = Menu::firstOrCreate(['url' => 'bookings'], [
-            'name' => 'Booking',
-            'category' => 'Settings',
-            'icon' => 'calendar-plus', 
+        $mm = Menu::firstOrCreate(['url' => 'referencies'], [
+            'name' => 'Referencies',
+            'category' => 'DATA',
+            'icon' => 'book-open',
         ]);
-        $this->attachMenuPermission($mm, null, ['administrator', 'student']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Students',
+            'url' => $mm->url . '/students',
+            'category' => $mm->category,
+            'icon' => 'users-round',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Laboratories',
+            'url' => $mm->url . '/laboratories',
+            'category' => $mm->category,
+            'icon' => 'notebook-pen',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
+        
+        $mm = Menu::firstOrCreate(['url' => 'settings'], [
+            'name' => 'Settings',
+            'category' => 'Settings',
+            'icon' => 'calendar-cog',
+        ]);
+        $this->attachMenuPermission($mm, null, ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Schedules',
+            'url' => $mm->url . '/schedules',
+            'category' => $mm->category,
+            'icon' => 'notebook-pen',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Student Bookings',
+            'url' => $mm->url . '/student-bookings',
+            'category' => $mm->category,
+            'icon' => 'users-round',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
+
+        $mm = Menu::firstOrCreate(['url' => 'booking-lab'], [
+            'name' => 'Booking Lab',
+            'category' => 'PROCESS',
+            'icon' => 'calendar-plus',
+        ]);
+        $this->attachMenuPermission($mm, null, ['student', 'administrator']);
     }
 }

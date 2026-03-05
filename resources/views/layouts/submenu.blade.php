@@ -1,4 +1,4 @@
-<div class="relative mb-6 border-b border-zinc-200">
+<div class="relative border-zinc-200">
     <div class="flex items-center gap-10">
         @php
             $currentParent = request()->segment(1);

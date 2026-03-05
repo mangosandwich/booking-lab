@@ -18,9 +18,6 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
             MenuSeeder::class,
-            // Add other seeders here
-            DynamicFormSeeder::class,
-            AttendanceSeeder::class,
         ]);
     }
 }
