@@ -13,7 +13,7 @@ trait HasMenuPermission
         }
 
         foreach ($permissions as $item) {
-            $permission= Permission::create([
+            $permission= Permission::updateOrCreate([
                 'name'=>"{$item} {$menu->url}",
             ]);
             $permission->menus()->attach($menu);

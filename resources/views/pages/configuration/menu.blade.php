@@ -69,6 +69,7 @@
             handleAction(datatable, (res) => {
                 handleMenuChange()
             });
+            handleDelete(datatable)
         </script>
     @endpush
 </x-master-layout>

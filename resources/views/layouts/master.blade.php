@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LabBook - Laboratory Management</title>
+   <title>@yield('title', 'Menu') | {{ config('app.name', 'LABORATORY MANAGEMENT') }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -72,15 +72,15 @@
     <div class="flex flex-col min-h-screen">
         @include('layouts.header')
         <div id="confirmModal"
-            class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+            class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
         </div>
         <div id="basicModal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
         </div>
-        <div id="toastContainer" class="fixed top-5 right-5 z-50 space-y-3"></div>
+        <div id="toastContainer" class="fixed top-5 right-5 z-[9999] space-y-3"></div>
         <main id="main-content" class="content-wrapper flex-1 max-w-7xl mx-auto w-full p-6">
+            @include('layouts.submenu')
+            {{ $slot }}
             <div id="admin-view" class="tab-content space-y-8">
-         
-
                 <div id="tab-bookings"
                     class="admin-tab-content space-y-6 transform scale-[0.98] opacity-0 hidden transition-all duration-200">
                     <div class="flex items-center justify-between">
@@ -120,29 +120,11 @@
                         </table>
                     </div>
                 </div>
-                <div id="tab-labs"
-                    class="admin-tab-content space-y-6 transform scale-[0.98] opacity-0 hidden transition-all duration-200">
-
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-lg font-bold text-zinc-900">Laboratory Management</h3>
-
-                        <button
-                            class="flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            Add Laboratory
-                        </button>
-                    </div>
-
-                    <div id="labs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    </div>
-                </div>
-            </div>
-            @include('layouts.submenu')
-            {{ $slot }}
+            
         </main>
     </div>
 
-    {{-- <div id="booking-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+     <div id="booking-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
 
         <!-- Overlay -->
         <div class="absolute inset-0 bg-zinc-900/40 backdrop-blur-sm modal-overlay"></div>
@@ -222,7 +204,7 @@
 
             </div>
         </div>
-    </div> --}}
+    </div> 
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -342,7 +324,6 @@
                 renderLabs();
                 renderUsersTable();
                 renderBookingsTable();
-                renderAdminLabs();
                 updateStats();
             }
             init();
@@ -600,65 +581,6 @@
                 lucide.createIcons();
             }
 
-            function renderAdminLabs() {
-                const $grid = $('#labs-grid');
-                if (!$grid.length) return;
-
-                $grid.empty();
-
-                state.labs.forEach(lab => {
-                    const html = `
-        <div class="bg-white rounded-3xl border border-zinc-200 overflow-hidden shadow-sm group">
-
-            <div class="h-40 relative">
-                <img src="${lab.image}" 
-                     class="w-full h-full object-cover" 
-                     referrerpolicy="no-referrer">
-
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-
-                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                    <h4 class="font-bold">${lab.name}</h4>
-                    <span class="px-2 py-0.5 bg-emerald-500 text-white rounded-md text-[10px] font-bold">
-                        Active
-                    </span>
-                </div>
-            </div>
-
-            <div class="p-5 space-y-4">
-                <p class="text-xs text-zinc-500 line-clamp-2">
-                    ${lab.description}
-                </p>
-
-                <div class="flex items-center justify-between text-xs font-bold text-zinc-900">
-                    <span class="flex items-center gap-1.5">
-                        <i data-lucide="users" class="w-4 h-4 text-zinc-400"></i>
-                        ${lab.capacity} Students
-                    </span>
-
-                    <div class="flex items-center gap-1.5">
-                        <div class="w-3 h-3 rounded-full" style="background:${lab.color}"></div>
-                        ${lab.color}
-                    </div>
-                </div>
-
-                <div class="pt-4 border-t border-zinc-100 flex gap-2">
-                    <button class="flex-1 text-xs py-2 bg-zinc-100 hover:bg-zinc-200 rounded-xl transition">
-                        Edit Details
-                    </button>
-                    <button class="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 transition">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        `;
-
-                    $grid.append(html);
-                });
-
-                lucide.createIcons();
-            }
 
             function updateStats() {
                 $('#stat-bookings').text(state.bookings.length);

@@ -183,8 +183,6 @@ role="alert">
 `;
 
     $("#toastContainer").append(toast);
-
-    // auto close
     setTimeout(() => {
         $("#" + id).remove();
     }, 3000);
@@ -552,6 +550,9 @@ function applyGlobalDataTableStyle(tableId) {
     if (window.lucide) {
         lucide.createIcons();
     }
+     if (window.initFlowbite) {
+         initFlowbite();
+     }
 }
 
 $(document).on("draw.dt", function (e) {

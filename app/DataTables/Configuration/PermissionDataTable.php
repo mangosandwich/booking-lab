@@ -21,7 +21,7 @@ class PermissionDataTable extends BaseDataTable
         return (new EloquentDataTable($query))
             ->addColumn('action', function ($row) {
                 $actions = $this->basicAction($row);
-                return view("action", compact('actions'));
+                return view("action", compact('actions', 'row'));
             })
             ->addIndexColumn();
     }

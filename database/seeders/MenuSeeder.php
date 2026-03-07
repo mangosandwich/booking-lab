@@ -86,6 +86,7 @@ class MenuSeeder extends Seeder
             'category' => 'DATA',
             'icon' => 'book-open',
         ]);
+        $this->attachMenuPermission($mm, null, ['administrator']);
 
         $sm = $mm->subMenus()->create([
             'name' => 'Students',
@@ -119,14 +120,14 @@ class MenuSeeder extends Seeder
         $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
 
         $sm = $mm->subMenus()->create([
-            'name' => 'Student Bookings',
-            'url' => $mm->url . '/student-bookings',
+            'name' => 'Set Booking',
+            'url' => $mm->url . '/bookings',
             'category' => $mm->category,
             'icon' => 'users-round',
         ]);
         $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
 
-        $mm = Menu::firstOrCreate(['url' => 'booking-lab'], [
+        $mm = Menu::firstOrCreate(['url' => 'booking-labs'], [
             'name' => 'Booking Lab',
             'category' => 'PROCESS',
             'icon' => 'calendar-plus',

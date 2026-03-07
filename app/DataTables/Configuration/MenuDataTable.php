@@ -27,7 +27,7 @@ class MenuDataTable extends BaseDataTable
             })
             ->addColumn('action', function ($row) {
                 $actions = $this->basicAction($row);
-                return view("action", compact('actions'));
+                return view("action", compact('actions', 'row'));
             })
             ->addIndexColumn()
             ->rawColumns(['name', 'category', 'action']);

@@ -10,7 +10,10 @@ use App\Http\Controllers\Configuration\RoleController;
 use App\Http\Controllers\Configuration\UserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Referencies\LaboratoryController;
+use App\Http\Controllers\Referencies\StudentController;
 use App\Http\Controllers\Settings\ScheduleController;
+use App\Http\Controllers\Settings\StudentBookingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DashboardController::class, 'index'])->middleware(['auth', 'verified']);
@@ -34,13 +37,20 @@ Route::middleware('auth')->group(function () {
         Route::resource('users', UserController::class);
     });
 
-    Route::group(['prefix' => 'settings', 'as' => 'settings.'], function () {
-        Route::resource('schedules', ScheduleController::class);
-        Route::resource('student', ScheduleController::class);
+    Route::group(['prefix' => 'referencies', 'as' => 'referencies.'], function () {
+        Route::get('/students/get-by-year/{year}', [StudentController::class, 'getStudentsByYear'])->name('student.getByYear');
+        Route::get('students/sync', [StudentController::class, 'sync'])->name('students.sync');
+        Route::post('students/sync', [StudentController::class, 'storeSync'])->name('students.storeSync');
+        Route::resource('students', StudentController::class);
+        Route::resource('laboratories', LaboratoryController::class);
     });
 
-    Route::resource('booking-labs', BookingController::class);
+    Route::group(['prefix' => 'settings', 'as' => 'settings.'], function () {
+        Route::resource('schedules', ScheduleController::class);
+        Route::resource('bookings', StudentBookingController::class);
+    });
 
+    Route::resource('booking-lab', BookingController::class);
 });
 
 require __DIR__ . '/auth.php';

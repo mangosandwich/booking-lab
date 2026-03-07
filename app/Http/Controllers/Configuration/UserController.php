@@ -103,6 +103,6 @@ class UserController extends Controller
 
         $user->update(['is_active' => true]);
 
-        return responseSuccess(true);
+        return responseSuccessDelete();
     }
 }
