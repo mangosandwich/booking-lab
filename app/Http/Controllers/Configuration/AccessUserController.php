@@ -38,7 +38,7 @@ class AccessUserController extends Controller
     {
         return view('pages.configuration.access-user-form', [
             'data'=>$user,
-            'users'=>User::where('id', '!=', $user->id)->get()->pluck('id', 'name'),
+            'users'=>User::where('id', '!=', $user->id)->get()->pluck('name', 'id'),
             'menus'=>$this->menuRepository->getMyMenuWithPermission()
         ]);
     }
@@ -51,7 +51,7 @@ class AccessUserController extends Controller
         return view('pages.configuration.access-user-form', [
             'data'=>$user,
             'action'=>route('configuration.access-user.update', $user->id),
-            'users'=>User::where('id', '!=', $user->id)->get()->pluck('id', 'name'),
+            'users'=>User::where('id', '!=', $user->id)->get()->pluck('name', 'id'),
             'menus'=>$this->menuRepository->getMyMenuWithPermission()
         ]);
     }

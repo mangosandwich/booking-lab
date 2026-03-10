@@ -49,17 +49,26 @@
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-          <div class="md:flex items-center gap-3 px-3 py-1.5 bg-zinc-100 rounded-full">
-              <div class="w-6 h-6 bg-zinc-300 rounded-full flex items-center justify-center">
-                  <i data-lucide="user" class="w-4 h-4 text-zinc-600"></i>
+          
+          <a href="{{ route('profile.edit') }}" class="md:flex items-center gap-3 px-3 py-1.5 bg-zinc-100 rounded-full">
+              <div class="w-7 h-7 bg-zinc-300 rounded-full flex items-center justify-center overflow-hidden">
+                  @if (auth()->user()->profile_photo_url ?? false)
+                      <img src="{{ auth()->user()->profile_photo_url }}" alt="Profile"
+                          class="w-full h-full object-cover">
+                  @else
+                      <i data-lucide="user" class="w-4 h-4 text-zinc-600"></i>
+                  @endif
               </div>
+
               <div class="flex flex-col">
-                  <span class="text-xs font-bold text-zinc-900 leading-none" id="user-name-display">irvan</span>
+                  <span class="text-xs font-bold text-zinc-900 leading-none">
+                      {{ auth()->user()->name }}
+                  </span>
                   <span class="text-[10px] text-zinc-500 font-medium uppercase tracking-tighter">
-                      Administrator
+                      {{ auth()->user()->email }}
                   </span>
               </div>
-          </div>
+          </a>
 
           <button class="lg:hidden p-2 rounded-full hover:bg-zinc-100 transition">
               <i data-lucide="menu" class="w-5 h-5"></i>

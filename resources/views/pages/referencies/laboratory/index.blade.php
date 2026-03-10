@@ -2,7 +2,7 @@
     <div class="space-y-6 py-6">
         <div class="flex items-center justify-between">
             <h3 class="text-lg font-bold text-zinc-900">
-                Laboratory Management
+                Laboratory
             </h3>
 
             <button onclick="openCreateModal()"
@@ -11,6 +11,15 @@
                 Add Laboratory
             </button>
         </div>
+        <div id="empty-state" class="hidden col-span-full flex flex-col items-center justify-center py-20">
+                <dotlottie-wc src="https://lottie.host/f8252012-058a-4c84-83d6-eda344ca11f2/NI5Wt6xeVx.lottie"
+                    style="width: 350px; height: 350px; margin:auto;" autoplay loop>
+                </dotlottie-wc>
+
+                <p class="mt-4 text-gray-500 text-lg font-medium">
+                    No Laboratories Found
+                </p>
+            </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="lab-grid">
             @foreach ($labs as $lab)
                 <div id="lab-card-{{ $lab->id }}"
@@ -25,7 +34,7 @@
                             <h4 class="font-bold">{{ $lab->name }}</h4>
 
                             <span class="px-2 py-0.5 bg-emerald-500 text-white rounded-md text-[10px] font-bold">
-                                {{ $lab->is_active ? 'Active' : 'Inactive' }}
+                               {{ (int) $lab->is_active === 1 ? 'Active' : 'Inactive' }}
                             </span>
                         </div>
                     </div>
@@ -144,29 +153,26 @@
     @push('js')
         <script>
             $(function() {
-                // Handler untuk form submit (Handle Add & Update)
                 $('#form_action').on('submit', function(e) {
                     e.preventDefault();
 
                     const form = $(this);
                     const formData = new FormData(this);
                     const url = form.attr('action');
-                    const method = $('#formMethod').val() || 'POST'; // Ambil PUT jika ada, default POST
+                    const method = $('#formMethod').val() || 'POST';
 
                     $.ajax({
                         url: url,
-                        type: 'POST', // Laravel butuh POST untuk kirim FormData
+                        type: 'POST', 
                         data: formData,
                         processData: false,
                         contentType: false,
                         beforeSend: function() {
-                            // Bersihkan error lama
                             form.find(".border-red-500").removeClass("border-red-500");
                             form.find(".text-red-500").remove();
                             if (typeof submitLoader === 'function') submitLoader().show();
                         },
                         success: function(res) {
-                            // Panggil showToast manual sesuai keinginanmu
                             showToast(res.status, res.message);
 
                             if (res.data) {
@@ -181,7 +187,6 @@
                         error: function(err) {
                             if (err.status === 422) {
                                 const errors = err.responseJSON.errors;
-                                // Tampilkan pesan error di input masing-masing
                                 Object.entries(errors).forEach(([key, message]) => {
                                     $(`[name="${key}"]`).addClass("border-red-500")
                                         .after(
@@ -199,6 +204,7 @@
             });
 
             function getLabCardHtml(lab) {
+                const isActive = (lab.is_active === undefined || lab.is_active === null) ? 1 : Number(lab.is_active);
                 const labJson = JSON.stringify(lab).replace(/"/g, '&quot;');
 
                 return `
@@ -213,7 +219,7 @@
             <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
                 <h4 class="font-bold">${lab.name}</h4>
                 <span class="px-2 py-0.5 bg-emerald-500 text-white rounded-md text-[10px] font-bold">
-                    ${lab.is_active ? 'Active' : 'Inactive'}
+                  ${Number(isActive) === 1 ? 'Active' : 'Inactive'}
                 </span>
             </div>
         </div>
@@ -254,15 +260,29 @@
     `;
             }
 
+            function checkEmptyState() {
+                if ($("#lab-grid").children().length === 0) {
+                    $("#empty-state").removeClass("hidden");
+                } else {
+                    $("#empty-state").addClass("hidden");
+                }
+            }
+
+            $(function() {
+                checkEmptyState();
+            });
+
             function addNewLabCard(lab) {
                 const html = getLabCardHtml(lab);
-                $("#lab-grid").prepend(html); 
+                $("#lab-grid").prepend(html);
                 if (window.lucide) lucide.createIcons();
+
+                checkEmptyState();
             }
 
             function updateLabCard(lab) {
                 const html = getLabCardHtml(lab);
-                $(`#lab-card-${lab.id}`).replaceWith(html); 
+                $(`#lab-card-${lab.id}`).replaceWith(html);
                 if (window.lucide) lucide.createIcons();
             }
         </script>
@@ -280,6 +300,7 @@
                         success: function(res) {
                             card.fadeOut(300, function() {
                                 $(this).remove();
+                                checkEmptyState();
                             });
                             closeModal();
                             showToast(res.status, res.message);
@@ -322,7 +343,7 @@
 
                 $('input[name="name"]').val(lab.name);
                 $('textarea[name="description"]').val(lab.description);
-                $('input[name="location"]').val(lab.location); 
+                $('input[name="location"]').val(lab.location);
                 $('input[name="theme_color"]').val(lab.theme_color);
                 $('#colorText').val(lab.theme_color.toUpperCase());
                 $('input[name="image"]').val(lab.image);

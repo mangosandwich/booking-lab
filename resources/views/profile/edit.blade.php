@@ -1,81 +1,71 @@
 <x-master-layout>
     @section('title', 'Profile | STARTER APP')
-    <div class="container-fluid flex-grow-1 container-p-y">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="nav-align-top">
-                    <div class="row d-flex justify-content-start">
-                        <div class="col order-md-2 order-first">
-                            <nav aria-label="breadcrumb" class="float-start float-lg-start">
-                                <ol class="breadcrumb">
-                                    <li class="breadcrumb-item">
-                                        <a href="/">Home</a>
-                                    </li>
-                                    <li class="breadcrumb-item">
-                                        <a href="javascript:void(0);">Profile</a>
-                                    </li>
-                                </ol>
-                            </nav>
-                        </div>
+
+    <div class="max-w-7xl mx-auto p-6">
+        <nav class="flex mb-6 text-sm" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3 text-zinc-500">
+                <li><a href="/" class="hover:text-zinc-900">Home</a></li>
+                <li class="mx-2">/</li>
+                <li class="font-bold text-zinc-900">Profile</li>
+            </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
+                <div class="flex items-center gap-6">
+                    <img src="{{ Avatar::create(user()->name)->toBase64() }}" alt="Avatar"
+                        class="w-20 h-20 rounded-2xl shadow-inner border border-zinc-100">
+                    <div>
+                        <h4 class="text-2xl font-bold text-zinc-900">{{ user()->name }}</h4>
+                        <p class="text-zinc-500 font-medium capitalize">{{ ucfirst(user()->roles->first()->name ?? 'User') }}</p>
                     </div>
                 </div>
-                <div class="card mb-6">
-                    <!-- Account -->
-                    <div class="card-body">
-                        <div class="d-flex align-items-start align-items-sm-center gap-6 pb-4 border-bottom">
-                            <img src="{{ Avatar::create(user()->name)->toBase64() }}" alt="Avatar"
-                                class="d-block w-px-100 h-px-100" id="uploadedAvatar">
-                            <div class="mt-2">
-                                <h4 class="mb-1">{{ user()->name }}</h4>
-                                <p class="text-body-secondary">{{ ucfirst(user()->roles->first()->name) }}</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mb-12 g-6">
-                        <div class="col-md">
-                            <div class="card-body">
-                                <div class="card-title">
-                                    <h5 class="mb-4">Profile Details</h5>
-                                </div>
-                                <form method="post" action="{{ route('profile.update') }}" id="profile-form">
-                                    @csrf
-                                    @method('patch')
-                                    <x-form.input name="name" label="Name" type="text"
-                                        value="{{ old('name', $user->name) }}" />
-                                    <x-form.input name="email" label="Email" type="email"
-                                        value="{{ old('email', $user->email) }}" :readonly="true" />
-                                    <div class="form-group text-end mt-4">
-                                        <button type="submit" class="btn btn-primary">Save Changes</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                        <div class="col-md">
-                            <div class="card-body">
-                                <div class="card-title">
-                                    <h5 class="mb-4">Change Password</h5>
-                                </div>
-                                <form method="post" action="{{ route('password.update') }}" id="password-form">
-                                    @csrf
-                                    @method('put')
-                                    <x-form.input name="current_password" label="Current Password" type="password"
-                                        placeholder="Enter your current password" />
-                                    <x-form.input name="password" label="Current Password" type="password"
-                                        placeholder="Enter new password" />
-                                    <x-form.input name="password_confirmation" label="Confirm Password" type="password"
-                                        placeholder="Enter confirm password" />
-                                    <div class="form-group text-end mt-4">
-                                        <button type="submit" class="btn btn-primary">Update Password</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- /Account -->
-                </div>
+            </div>
 
+            <div class="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
+                <h5 class="text-lg font-bold text-zinc-900 mb-6">Profile Details</h5>
+                <form method="post" action="{{ route('profile.update') }}" id="profile-form" class="space-y-4">
+                    @csrf @method('patch')
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-zinc-700 mb-1">Name</label>
+                        <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-zinc-700 mb-1">Email</label>
+                        <input type="email" value="{{ $user->email }}" disabled class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50 cursor-not-allowed text-zinc-500">
+                    </div>
+                    
+                    <div class="pt-4 text-right">
+                        <button type="submit" class="bg-zinc-900 text-white px-6 py-2.5 rounded-xl hover:bg-zinc-800 transition font-bold">Save Changes</button>
+                    </div>
+                </form>
+            </div>
 
-                {{-- <div class="card">
+            <div class="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
+                <h5 class="text-lg font-bold text-zinc-900 mb-6">Change Password</h5>
+                <form method="post" action="{{ route('password.update') }}" id="password-form" class="space-y-4">
+                    @csrf @method('put')
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-zinc-700 mb-1">Current Password</label>
+                        <input type="password" name="current_password" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:ring-2 focus:ring-zinc-900 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-zinc-700 mb-1">New Password</label>
+                        <input type="password" name="password" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:ring-2 focus:ring-zinc-900 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-zinc-700 mb-1">Confirm Password</label>
+                        <input type="password" name="password_confirmation" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:ring-2 focus:ring-zinc-900 transition">
+                    </div>
+                    
+                    <div class="pt-4 text-right">
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-2.5 rounded-xl hover:bg-blue-700 transition font-bold">Update Password</button>
+                    </div>
+                </form>
+            </div>
+                   {{-- <div class="card">
                     <h5 class="card-header">Delete Account</h5>
                     <div class="card-body">
                         <div class="">
@@ -97,28 +87,21 @@
                         </form>
                     </div>
                 </div> --}}
-            </div>
         </div>
     </div>
+
     @push('js')
         <script>
             $(document).ready(function() {
-
                 profileFormAjax({
                     formSelector: "#profile-form",
-                    onSuccess: function(res, form) {
-                        window.location.reload();
-                    }
+                    onSuccess: (res, form) => window.location.reload()
                 });
-
 
                 profileFormAjax({
                     formSelector: "#password-form",
-                    onSuccess: function(res, form) {
-                        window.location.reload();
-                    }
+                    onSuccess: (res, form) => window.location.reload()
                 });
-
             });
         </script>
     @endpush

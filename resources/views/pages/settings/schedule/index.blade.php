@@ -2,7 +2,7 @@
     @section('title', 'schedules')
     <div class="py-6 space-y-6">
         <div class="flex items-center justify-between">
-            <h1 class="text-xl font-bold text-zinc-900">Referencies Schedules</h1>
+            <h1 class="text-xl font-bold text-zinc-900">Settings Schedules</h1>
 
             <div class="flex items-center gap-3">
                 @can('create settings/schedules')

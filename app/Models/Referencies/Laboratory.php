@@ -21,4 +21,17 @@ class Laboratory extends Model
     {
         return $this->hasMany(Schedule::class, 'lab_id');
     }
+
+    protected static function booted()
+    {
+        static::deleting(function ($lab) {
+            if ($lab->isForceDeleting()) {
+                $lab->schedules()->forceDelete();
+            } else {
+                $lab->schedules->each(function ($schedule) {
+                    $schedule->delete();
+                });
+            }
+        });
+    }
 }

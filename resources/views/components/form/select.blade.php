@@ -64,7 +64,7 @@
 
             @foreach ($options as $key => $option)
                 @php
-                    $currentOptionValue = is_scalar($option) ? $option : parseTemplate($optionValue, $option);
+                    $currentOptionValue = is_scalar($option) ? $key : parseTemplate($optionValue, $option);
                     $currentOptionLabel = is_scalar($option) ? $option : parseTemplate($optionLabel, $option);
 
                     $attributesString = '';

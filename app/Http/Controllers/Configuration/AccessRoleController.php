@@ -30,7 +30,7 @@ class AccessRoleController extends Controller
      */
     public function show(Role $role)
     {
-        $roles=Role::where('id','!=',$role->id)->get()->pluck('id','name');
+        $roles=Role::where('id','!=',$role->id)->get()->pluck('name','id');
 
         return view('pages.configuration.access-role-form', [
             'data'=>$role,
@@ -44,7 +44,7 @@ class AccessRoleController extends Controller
      */
     public function edit(Role $role)
     {
-        $roles=Role::where('id','!=',$role->id)->get()->pluck('id','name');
+        $roles=Role::where('id','!=',$role->id)->get()->pluck('name','id');
 
         return view('pages.configuration.access-role-form', [
             'data'=>$role,

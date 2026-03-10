@@ -47,10 +47,14 @@ Route::middleware('auth')->group(function () {
 
     Route::group(['prefix' => 'settings', 'as' => 'settings.'], function () {
         Route::resource('schedules', ScheduleController::class);
-        Route::resource('bookings', StudentBookingController::class);
     });
 
-    Route::resource('booking-lab', BookingController::class);
+    Route::prefix('booking-labs')->name('booking-labs.')->group(function () {
+        Route::resource('student', BookingController::class)
+            ->names('booking-student');
+        Route::resource('manage-bookings', BookingController::class)
+            ->names('manage-bookings');
+    });
 });
 
 require __DIR__ . '/auth.php';

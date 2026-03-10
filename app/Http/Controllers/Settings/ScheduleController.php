@@ -21,7 +21,9 @@ class ScheduleController extends Controller
     {
         $schedule = new Schedule();
         $schedule->is_open = true;
-        $labs = Laboratory::where('created_by', Auth::user()->name)->first();
+        $labs = Laboratory::where('created_by', Auth::user()->name)
+            ->where('is_active', true)
+            ->first();
         return view('pages.settings.schedule.schedule-form', [
             'data' => $schedule,
             'labs' => $labs,

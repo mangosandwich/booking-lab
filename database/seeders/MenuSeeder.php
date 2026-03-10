@@ -37,7 +37,7 @@ class MenuSeeder extends Seeder
             'name' => 'Menu',
             'url' => $mm->url . '/menu',
             'category' => $mm->category,
-            'icon' => 'layout-list', 
+            'icon' => 'layout-list',
         ]);
         $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete', 'sort'], ['administrator']);
 
@@ -103,7 +103,7 @@ class MenuSeeder extends Seeder
             'icon' => 'notebook-pen',
         ]);
         $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
-        
+
         $mm = Menu::firstOrCreate(['url' => 'settings'], [
             'name' => 'Settings',
             'category' => 'Settings',
@@ -119,19 +119,26 @@ class MenuSeeder extends Seeder
         ]);
         $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
 
-        $sm = $mm->subMenus()->create([
-            'name' => 'Set Booking',
-            'url' => $mm->url . '/bookings',
-            'category' => $mm->category,
-            'icon' => 'users-round',
-        ]);
-        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
-
         $mm = Menu::firstOrCreate(['url' => 'booking-labs'], [
             'name' => 'Booking Lab',
             'category' => 'PROCESS',
             'icon' => 'calendar-plus',
         ]);
-        $this->attachMenuPermission($mm, null, ['student', 'administrator']);
+        $this->attachMenuPermission($mm, null, ['administrator']);
+
+        $sm = $mm->subMenus()->create([
+            'name' => 'Manage Bookings',
+            'url' => $mm->url . '/manage-bookings',
+            'category' => $mm->category,
+            'icon' => 'notebook-pen',
+        ]);
+        $this->attachMenuPermission($sm, ['read', 'create', 'update', 'delete'], ['administrator']);
+
+        $mm = Menu::firstOrCreate(['url' => 'booking-labs/student'], [
+            'name' => 'Booking Lab',
+            'category' => 'PROCESS',
+            'icon' => 'calendar-plus',
+        ]);
+        $this->attachMenuPermission($mm, null, ['student']);
     }
 }
