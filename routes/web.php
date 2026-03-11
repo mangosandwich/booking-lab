@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('access-role', AccessRoleController::class)->except(['create', 'store', 'delete'])->parameters(['access-role' => 'role']);
         Route::get('access-user/{user}/user', [AccessUserController::class, 'getPermissionsByUser']);
         Route::resource('access-user', AccessUserController::class)->except(['create', 'store', 'delete'])->parameters(['access-user' => 'user']);
+        Route::patch('/users/{user}/approve', [UserController::class, 'approve'])->name('users.approve');
         Route::resource('users', UserController::class);
     });
 

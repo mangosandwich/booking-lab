@@ -14,7 +14,7 @@ class LaboratoryController extends Controller
    {
       $user = Auth::user();
 
-      if ($user->role === 'superadmin') {
+      if ($user->hasRole('superadmin')) {
          $labs = Laboratory::latest()->get();
       } else {
          $labs = Laboratory::where('created_by', $user->name)

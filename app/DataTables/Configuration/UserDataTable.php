@@ -16,24 +16,43 @@ class UserDataTable extends BaseDataTable
      *
      * @param QueryBuilder $query Results from query() method.
      */
+
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
+            ->addColumn('status', function ($row) {
+                return $row->is_active
+                    ? '<span class="px-2 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded">Active</span>'
+                    : '<span class="px-2 py-1 text-xs font-semibold text-yellow-700 bg-yellow-100 rounded">Pending</span>';
+            })
             ->addColumn('roles', function ($row) {
                 if ($row->roles->isEmpty()) {
                     return '-';
                 }
 
                 return $row->roles->map(function ($role) {
-                    return '<span class="badge bg-info">' . $role->name . '</span>';
+                    return '<span class="px-2 py-1 text-xs font-semibold text-blue-700 bg-blue-100 rounded">' . ucfirst($role->name) . '</span>';
                 })->implode(' ');
             })
             ->addColumn('action', function ($row) {
                 $actions = $this->basicAction($row);
+                if (!$row->is_active) {
+                    $actions['Approve'] = route('configuration.users.approve', $row->id);
+                }
                 return view("action", compact('actions', 'row'));
             })
+            ->filterColumn('status', function ($query, $keyword) {
+                $query->whereRaw("
+        CASE 
+            WHEN is_active = TRUE THEN 'Active'
+            ELSE 'Pending'
+        END ILIKE ?
+    ", ["%{$keyword}%"]);
+            })
+
             ->addIndexColumn()
             ->rawColumns([
+                'status',
                 'roles',
                 'action',
             ]);
@@ -68,10 +87,12 @@ class UserDataTable extends BaseDataTable
                 ->addClass('text-center '),
             $this->makeColumn('name'),
             $this->makeColumn('email'),
-            $this->makeColumn('roles')
-                ->title('Roles')
+            $this->makeColumn('roles'),
+            $this->makeColumn('status')
+                ->title('Status')
                 ->orderable(false)
-                ->searchable(false),
+                ->searchable(true)
+                ->addClass('text-center'),
             $this->makeColumn('action')
                 ->exportable(false)
                 ->printable(false)

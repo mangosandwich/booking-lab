@@ -46,7 +46,12 @@ class ScheduleDataTable extends BaseDataTable
      */
     public function query(Schedule $model): QueryBuilder
     {
-        return $model->with('laboratory')->newQuery();
+        $query = $model->newQuery()->with('laboratory');
+        $isSuperAdmin = auth()->user()->hasRole('superadmin') || auth()->user()->role === 'superadmin';
+        if (!$isSuperAdmin) {
+            $query->where('created_by', auth()->user()->name);
+        }
+        return $query;
     }
 
     /**
@@ -69,6 +74,7 @@ class ScheduleDataTable extends BaseDataTable
                 ->searchable(false)
                 ->addClass('text-center'),
             $this->makeColumn('name')->title('Event Name'),
+            $this->makeColumn('description')->title('Event Description'),
             $this->makeColumn('start_datetime')->title('Start Date'),
             $this->makeColumn('end_datetime')->title('End Date'),
             $this->makeColumn('capacity')->title('Capacity'),

@@ -49,6 +49,7 @@
             });
 
             handleDelete(datatable);
+             handleApprove(datatable);
         </script>
     @endpush
 </x-master-layout>

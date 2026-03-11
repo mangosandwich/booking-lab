@@ -92,7 +92,7 @@ class UserController extends Controller
             return responseError('You cannot delete super admin');
         }
         $user->delete();
-        return responseSuccess(true);
+        return responseSuccessDelete();
     }
 
     public function approve(User $user)
@@ -103,6 +103,6 @@ class UserController extends Controller
 
         $user->update(['is_active' => true]);
 
-        return responseSuccessDelete();
+        return responseSuccess(true);
     }
 }

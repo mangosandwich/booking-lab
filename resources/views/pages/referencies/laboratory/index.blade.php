@@ -46,7 +46,7 @@
 
                         <div class="flex items-center justify-between text-xs font-bold text-zinc-900">
                             <span class="flex items-center gap-1.5">
-                                <i data-lucide="users" class="w-4 h-4 text-zinc-400"></i>
+                                <i data-lucide="map-pin" class="w-4 h-4 text-zinc-400"></i>
                                 {{ $lab->location }}
                             </span>
 
@@ -231,7 +231,7 @@
 
             <div class="flex items-center justify-between text-xs font-bold text-zinc-900">
                 <span class="flex items-center gap-1.5">
-                    <i data-lucide="users" class="w-4 h-4 text-zinc-400"></i>
+                    <i data-lucide="map-pin" class="w-4 h-4 text-zinc-400"></i>
                     ${lab.location || 'No Location'}
                 </span>
 

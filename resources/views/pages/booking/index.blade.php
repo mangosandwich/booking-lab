@@ -178,7 +178,7 @@
                     }
                 </div>
                 <h4 class="font-bold text-zinc-900">${lab.name}</h4>
-                <p class="text-xs text-zinc-500 mt-0 line-clamp-2">${description}</p>
+                <p class="text-xs text-zinc-500 mt-0 line-clamp-2">${lab.description}</p>
                 <div class="mt-3 flex items-center justify-between">
                     <div class="flex items-center gap-2 text-[11px] font-bold ${isDisabled ? 'text-zinc-400' : 'text-zinc-600'}">
                         <i data-lucide="users" class="w-3.5 h-3.5"></i>

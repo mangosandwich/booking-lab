@@ -24,11 +24,22 @@ class BookingDataTable extends BaseDataTable
             ->addColumn('event_name', function ($row) {
                 return $row->schedule?->name;
             })
+            ->editColumn('status', function ($row) {
+                $status = strtolower($row->status);
+                return match ($status) {
+                    'pending'   => '<span class="px-2 py-1 text-xs font-semibold text-yellow-700 bg-yellow-100 rounded-full">Pending</span>',
+                    'rejected' => '<span class="px-2 py-1 text-xs font-semibold  text-gray-700 bg-gray-100 rounded-full">Rejected</span>',
+                    'cancelled' => '<span class="px-2 py-1 text-xs font-semibold text-red-700 bg-red-100 rounded-full">Cancelled</span>',
+                    'approved' => '<span class="px-2 py-1 text-xs font-semibold text-green-700 bg-green-100 rounded-full">Approved</span>',
+                    default     => '<span class="px-2 py-1 text-xs font-semibold text-gray-700 bg-gray-100 rounded-full">' . ucfirst($row->status) . '</span>',
+                };
+            })
             ->addColumn('action', function ($row) {
                 $actions = $this->basicAction($row);
                 return view("action", compact('actions', 'row'));
             })
-            ->addIndexColumn();
+            ->addIndexColumn()
+            ->rawColumns(['status', 'action']);
     }
 
     /**
@@ -36,8 +47,15 @@ class BookingDataTable extends BaseDataTable
      */
     public function query(Booking $model): QueryBuilder
     {
-        return $model->newQuery()
-            ->with(['student', 'schedule']);
+        $query = $model->newQuery()->with(['student', 'schedule']);
+        $isSuperAdmin = auth()->user()->hasRole('superadmin') || auth()->user()->role === 'superadmin';
+
+        if (!$isSuperAdmin) {
+            $query->whereHas('schedule', function ($q) {
+                $q->where('created_by', auth()->user()->name);
+            });
+        }
+        return $query;
     }
 
     /**

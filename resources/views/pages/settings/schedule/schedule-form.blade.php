@@ -6,6 +6,7 @@
     <x-form.input label="Laboratory" name="labs" value="{{ $labs->name }}" disabled />
     <input type="hidden" name="lab_id" value="{{ $labs->id }}">
     <x-form.input name="name" label="Event Name" value="{{ $data->name }}" />
+    <x-form.input name="description" label="Event Description" value="{{ $data->description }}" />
     <x-form.input type="datetime-local" name="start_datetime" label="Start Date & Time"
         value="{{ $data->start_datetime?->format('Y-m-d\TH:i') }}" />
     <x-form.input type="datetime-local" name="end_datetime" label="End Date & Time"

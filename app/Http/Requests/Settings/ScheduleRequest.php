@@ -24,6 +24,7 @@ class ScheduleRequest extends FormRequest
         return [
             'lab_id'     => 'required|exists:laboratories,id',
             'name'       => 'required|string|max:255',
+            'description'       => 'required|string|max:255',
             'start_datetime' => 'required|date_format:Y-m-d\TH:i',
             'end_datetime' => 'required|date_format:Y-m-d\TH:i|after_or_equal:start_datetime',
             'capacity'      => 'required|integer|min:0',
