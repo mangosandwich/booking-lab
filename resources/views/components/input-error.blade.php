@@ -2,7 +2,7 @@
 
 @if ($messages)
     @foreach ((array) $messages as $message)
-        <div id="defaultFormControlHelp" class="form-text text-danger">
+        <div class="text-sm text-red-500 mt-2">
             {{ $message }}
         </div>
     @endforeach

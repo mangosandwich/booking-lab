@@ -87,10 +87,18 @@
             class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
         </div>
         <div id="toastContainer" class="fixed top-5 right-5 z-[9999] space-y-3"></div>
-        <main id="main-content" class="content-wrapper flex-1 max-w-7xl mx-auto w-full p-6">
+
+        <main id="main-content" class="relative content-wrapper flex-1 max-w-7xl mx-auto w-full p-6">
             @include('layouts.submenu')
+            <div id="loadingOverlay"
+                class="absolute inset-0 z-50 hidden items-center justify-center bg-zinc-50/90 backdrop-blur-[2px] rounded-xl transition-all duration-300">
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 border-4 border-zinc-200 border-t-zinc-900 rounded-full animate-spin"></div>
+                    <p class="mt-3 text-xs font-semibold text-zinc-500 uppercase tracking-widest animate-pulse">Memuat
+                        Data...</p>
+                </div>
+            </div>
             {{ $slot }}
-            <div id="admin-view" class="tab-content space-y-8">
         </main>
     </div>
 
@@ -106,6 +114,15 @@
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
     <script src="{{ asset('') }}assets/js/main.js"></script>
     @stack('js')
+    <script>
+        function showLoading() {
+            $('#loadingOverlay').removeClass('hidden').addClass('flex');
+        }
+
+        function hideLoading() {
+            $('#loadingOverlay').addClass('hidden').removeClass('flex');
+        }
+    </script>
     <script>
         $(function() {
             lucide.createIcons();

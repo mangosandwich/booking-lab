@@ -21,6 +21,9 @@ class BookingDataTable extends BaseDataTable
             ->addColumn('student', function ($row) {
                 return $row->student?->name;
             })
+            ->addColumn('student_email', function ($row) {
+                return $row->student?->email ?? '-';
+            })
             ->addColumn('event_name', function ($row) {
                 return $row->schedule?->name;
             })
@@ -80,6 +83,8 @@ class BookingDataTable extends BaseDataTable
                 ->addClass('text-center'),
             $this->makeColumn('student')
                 ->title('Student'),
+            $this->makeColumn('student_email')
+                ->title('Email'),
             $this->makeColumn('event_name')
                 ->title('Event Name'),
             $this->makeColumn('booking_code')

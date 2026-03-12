@@ -5,10 +5,14 @@ namespace App\Http\Controllers;
 use App\DataTables\BookingDataTable;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BookingRequest;
+use App\Mail\BookingAdminMail;
+use App\Mail\BookingStudentMail;
 use App\Models\Booking;
 use App\Models\Settings\Schedule;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class BookingController extends Controller
@@ -30,15 +34,16 @@ class BookingController extends Controller
 
             return $dataTable->render('pages.booking.index', [
                 'activeLabs' => $activeLabs,
-                'existingBookings' => $existingBookings // Kirim ke view
+                'existingBookings' => $existingBookings 
             ]);
         }
         abort(403);
     }
 
-
     public function store(BookingRequest $request)
     {
+        DB::beginTransaction();
+
         try {
             $booking = Booking::create([
                 'user_id'      => Auth::id(),
@@ -49,14 +54,30 @@ class BookingController extends Controller
                 'created_by'   => Auth::user()->name,
             ]);
 
+            $booking->load(['schedule.laboratory', 'student']);
+
+            $schedule = $booking->schedule;
+            $student  = Auth::user();
+            
+            $creatorName = $booking->schedule->created_by;
+            $admin = User::where('name', $creatorName)->first();
+
+            Mail::to($student->email)->queue(new BookingStudentMail($booking, $schedule, $student));
+            if ($admin) {
+                Mail::to($admin->email)->queue(new BookingAdminMail($booking, $schedule, $student));
+            }
+
+            DB::commit();
             return response()->json([
                 'status'  => 'success',
-                'message' => 'Booking successfully created!',
+                'message' => 'Booking successfully created and notifications sent!',
                 'data'    => $booking
             ]);
         } catch (\Exception $e) {
+            DB::rollBack();
+
             return response()->json([
-                'status' => 'error',
+                'status'  => 'error',
                 'message' => $e->getMessage()
             ], 500);
         }

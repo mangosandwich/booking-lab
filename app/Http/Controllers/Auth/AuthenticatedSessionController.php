@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Jenssegers\Agent\Agent;
+use App\Models\UserDevice;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -37,15 +39,27 @@ class AuthenticatedSessionController extends Controller
 
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-
-            throw ValidationException::withMessages([
-                'login' => __('This account is not active yet, please contact the administrator.'),
-            ]);
         }
 
         // 3. Jika user aktif, lanjutkan proses seperti biasa
         $request->session()->regenerate();
+        $user = Auth::user();
+        $agent = new Agent();
 
+        UserDevice::updateOrCreate(
+            [
+                'user_id' => $user->id,
+                'user_agent' => $request->userAgent(),
+            ],
+            [
+                'device_name' => $agent->device() ?: 'Desktop',
+                'browser' => $agent->browser(),
+                'platform' => $agent->platform(),
+                'ip_address' => $request->ip(),
+                'session_id' => $request->session()->getId(),
+                'last_login_at' => now(),
+            ]
+        );
         return redirect()->intended(route('dashboard', absolute: false));
     }
     /**
@@ -53,6 +67,10 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        UserDevice::where('session_id', $request->session()->getId())
+            ->update([
+                'last_logout_at' => now()
+            ]);
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
